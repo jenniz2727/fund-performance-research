@@ -1,0 +1,150 @@
+check,scope,status,detail
+ticker validity,FCNTX,PASS,"11,842 daily rows 1980-01-02 to 2026-12-24"
+duplicate dates,FCNTX,PASS,0 duplicated daily dates
+data freshness,FCNTX,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,FCNTX,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,FMAGX,PASS,"11,842 daily rows 1980-01-02 to 2026-12-24"
+duplicate dates,FMAGX,PASS,0 duplicated daily dates
+data freshness,FMAGX,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,FMAGX,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,FBGRX,PASS,"9,820 daily rows 1987-12-31 to 2026-12-24"
+duplicate dates,FBGRX,PASS,0 duplicated daily dates
+data freshness,FBGRX,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,FBGRX,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,VWNDX,PASS,"11,842 daily rows 1980-01-02 to 2026-12-24"
+duplicate dates,VWNDX,PASS,0 duplicated daily dates
+data freshness,VWNDX,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,VWNDX,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,SPSCX,PASS,"7,544 daily rows 1996-12-31 to 2026-12-24"
+duplicate dates,SPSCX,PASS,0 duplicated daily dates
+data freshness,SPSCX,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,SPSCX,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,FXAIX,PASS,"3,935 daily rows 2011-05-04 to 2026-12-24"
+duplicate dates,FXAIX,PASS,0 duplicated daily dates
+data freshness,FXAIX,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,FXAIX,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,VOO,PASS,"4,099 daily rows 2010-09-09 to 2026-12-24"
+duplicate dates,VOO,PASS,0 duplicated daily dates
+data freshness,VOO,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,VOO,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,VTI,PASS,"6,420 daily rows 2001-06-15 to 2026-12-24"
+duplicate dates,VTI,PASS,0 duplicated daily dates
+data freshness,VTI,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,VTI,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,VUG,PASS,"5,763 daily rows 2004-01-30 to 2026-12-24"
+duplicate dates,VUG,PASS,0 duplicated daily dates
+data freshness,VUG,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,VUG,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,VTV,PASS,"5,763 daily rows 2004-01-30 to 2026-12-24"
+duplicate dates,VTV,PASS,0 duplicated daily dates
+data freshness,VTV,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,VTV,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,SPMO,PASS,"2,818 daily rows 2015-10-12 to 2026-12-24"
+duplicate dates,SPMO,PASS,0 duplicated daily dates
+data freshness,SPMO,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,SPMO,PASS,no daily total return beyond +/-25% (last 7y)
+ticker validity,USMV,PASS,"3,817 daily rows 2011-10-20 to 2026-12-24"
+duplicate dates,USMV,PASS,0 duplicated daily dates
+data freshness,USMV,PASS,last observation 2026-12-24 (4 days before retrieval)
+suspicious price adjustments,USMV,PASS,no daily total return beyond +/-25% (last 7y)
+missing observations,FCNTX,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,FCNTX,PASS,60 of 60 required months; full history starts 1980-02
+return units,FCNTX,PASS,decimal units (median |r| = 0.0287)
+total return vs Yahoo Adj Close,FCNTX,PASS,"mean |diff| 0.0038 pp, max 0.082 pp (2022-12)"
+missing observations,FMAGX,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,FMAGX,PASS,60 of 60 required months; full history starts 1980-02
+return units,FMAGX,PASS,decimal units (median |r| = 0.0311)
+total return vs Yahoo Adj Close,FMAGX,PASS,"mean |diff| 0.0031 pp, max 0.063 pp (2023-05)"
+missing observations,FBGRX,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,FBGRX,PASS,60 of 60 required months; full history starts 1988-01
+return units,FBGRX,PASS,decimal units (median |r| = 0.0329)
+total return vs Yahoo Adj Close,FBGRX,PASS,"mean |diff| 0.0022 pp, max 0.062 pp (2026-09)"
+missing observations,VWNDX,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,VWNDX,PASS,60 of 60 required months; full history starts 1980-02
+return units,VWNDX,PASS,decimal units (median |r| = 0.0296)
+total return vs Yahoo Adj Close,VWNDX,PASS,"mean |diff| 0.0104 pp, max 0.277 pp (2024-12)"
+missing observations,SPSCX,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,SPSCX,PASS,60 of 60 required months; full history starts 1997-01
+return units,SPSCX,PASS,decimal units (median |r| = 0.0360)
+total return vs Yahoo Adj Close,SPSCX,PASS,"mean |diff| 0.0057 pp, max 0.169 pp (2025-12)"
+missing observations,FXAIX,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,FXAIX,PASS,60 of 60 required months; full history starts 2011-06
+return units,FXAIX,PASS,decimal units (median |r| = 0.0262)
+total return vs Yahoo Adj Close,FXAIX,PASS,"mean |diff| 0.0012 pp, max 0.020 pp (2025-04)"
+missing observations,VOO,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,VOO,PASS,60 of 60 required months; full history starts 2010-10
+return units,VOO,PASS,decimal units (median |r| = 0.0260)
+total return vs Yahoo Adj Close,VOO,PASS,"mean |diff| 0.0009 pp, max 0.008 pp (2022-09)"
+missing observations,VTI,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,VTI,PASS,60 of 60 required months; full history starts 2001-07
+return units,VTI,PASS,decimal units (median |r| = 0.0270)
+total return vs Yahoo Adj Close,VTI,PASS,"mean |diff| 0.0010 pp, max 0.007 pp (2022-09)"
+missing observations,VUG,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,VUG,PASS,60 of 60 required months; full history starts 2004-02
+return units,VUG,PASS,decimal units (median |r| = 0.0306)
+total return vs Yahoo Adj Close,VUG,PASS,"mean |diff| 0.0005 pp, max 0.004 pp (2022-12)"
+missing observations,VTV,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,VTV,PASS,60 of 60 required months; full history starts 2004-02
+return units,VTV,PASS,decimal units (median |r| = 0.0266)
+total return vs Yahoo Adj Close,VTV,PASS,"mean |diff| 0.0014 pp, max 0.011 pp (2022-09)"
+missing observations,SPMO,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,SPMO,PASS,60 of 60 required months; full history starts 2015-11
+return units,SPMO,PASS,decimal units (median |r| = 0.0295)
+total return vs Yahoo Adj Close,SPMO,PASS,"mean |diff| 0.0011 pp, max 0.014 pp (2022-06)"
+missing observations,USMV,PASS,0 missing months in research window 2021-11-2026-10
+historical coverage,USMV,PASS,60 of 60 required months; full history starts 2011-11
+return units,USMV,PASS,decimal units (median |r| = 0.0217)
+total return vs Yahoo Adj Close,USMV,PASS,"mean |diff| 0.0008 pp, max 0.008 pp (2023-12)"
+fund/factor date alignment,factors,PASS,60 of 60 window months have all factors
+risk-free rate units,factors,PASS,monthly RF range 0.0000 to 0.0048 (decimal)
+factor units,factors,PASS,factor returns in decimal units
+regression rank / conditioning,FCNTX CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,FCNTX FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,FCNTX FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,FMAGX CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,FMAGX FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,FMAGX FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,FBGRX CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,FBGRX FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,FBGRX FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,VWNDX CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,VWNDX FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,VWNDX FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,SPSCX CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,SPSCX FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,SPSCX FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,FXAIX CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,FXAIX FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,FXAIX FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,VOO CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,VOO FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,VOO FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,VTI CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,VTI FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,VTI FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,VUG CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,VUG FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,VUG FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,VTV CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,VTV FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,VTV FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,SPMO CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,SPMO FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,SPMO FFC,PASS,full rank; condition number 41.6; N = 60
+regression rank / conditioning,USMV CAPM,PASS,full rank; condition number 22.1; N = 60
+regression rank / conditioning,USMV FF3,PASS,full rank; condition number 40.1; N = 60
+regression rank / conditioning,USMV FFC,PASS,full rank; condition number 41.6; N = 60
+return attribution reconciliation,FCNTX,PASS,arithmetic return - (factor-implied + alpha) = -2.94e-14
+return attribution reconciliation,FMAGX,PASS,arithmetic return - (factor-implied + alpha) = -2.93e-14
+return attribution reconciliation,FBGRX,PASS,arithmetic return - (factor-implied + alpha) = -3.52e-14
+return attribution reconciliation,VWNDX,PASS,arithmetic return - (factor-implied + alpha) = -2.24e-14
+return attribution reconciliation,SPSCX,PASS,arithmetic return - (factor-implied + alpha) = -1.48e-14
+return attribution reconciliation,FXAIX,PASS,arithmetic return - (factor-implied + alpha) = -2.86e-14
+return attribution reconciliation,VOO,PASS,arithmetic return - (factor-implied + alpha) = -2.86e-14
+return attribution reconciliation,VTI,PASS,arithmetic return - (factor-implied + alpha) = -2.71e-14
+return attribution reconciliation,VUG,PASS,arithmetic return - (factor-implied + alpha) = -3.62e-14
+return attribution reconciliation,VTV,PASS,arithmetic return - (factor-implied + alpha) = -1.93e-14
+return attribution reconciliation,SPMO,PASS,arithmetic return - (factor-implied + alpha) = -2.48e-14
+return attribution reconciliation,USMV,PASS,arithmetic return - (factor-implied + alpha) = -2.01e-14
+AUM definition,all,INFO,Capacity analysis uses SERIES-level net assets from Form N-PORT (all share classes of the fund). Yahoo 'totalAssets' is shown only as a dated snapshot and may use a different definition.
+official return reconciliation,all,WARN,N-PORT returns not available (SEC_USER_AGENT not set or EDGAR unreachable)

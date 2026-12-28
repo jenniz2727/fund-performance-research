@@ -1,0 +1,13 @@
+ticker,aum_usd,aum_as_of,aum_source,aum_definition
+FCNTX,169700835328.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+FMAGX,31319361536.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+FBGRX,96684679168.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+VWNDX,25025335296.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+SPSCX,80057248.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+FXAIX,832095322112.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+VOO,1724896116736.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+VTI,1772868993024.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+VUG,358819233792.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+VTV,261759991808.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+SPMO,19845556224.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)
+USMV,24024406016.0,2026-12-28,Yahoo Finance snapshot (fallback),Yahoo 'totalAssets' (definition not disclosed; may be fund-level)

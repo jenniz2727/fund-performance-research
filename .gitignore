@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Downloaded raw data (re-created by `python run_pipeline.py refresh`; may be large / licensed)
+data/raw/
+
+# Processed data are small and reproducible; keep them out of git by default
+data/processed/
+
+# Local secrets / OS files
+.env
+*.local.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,225 @@
+# Fund universe. Add a fund by appending an entry with the same fields.
+#
+# category: active | passive | smart_beta
+# comparison: ticker of the passive/benchmark fund used in the fee comparison (or null)
+# facts: hand-verified values from the fund sponsor's own website / documents (retrieved via web
+#        search on 2026-12-27). Every block carries source URLs and an as_of date. Unknown values
+#        stay null -- never guess. Expense ratios are decimals (0.0074 = 0.74%).
+#        When SEC EDGAR access is configured, prospectus XBRL fee data take priority over these.
+
+funds:
+  - ticker: FCNTX
+    category: active
+    style: Large Growth
+    comparison: VOO
+    facts:
+      official_name: Fidelity Contrafund
+      share_class: Retail (FCNTX)
+      status: operating
+      inception_date: "1967-05-17"
+      benchmark: S&P 500 Index
+      objective: Capital appreciation
+      managers: William Danoff (since 9/1990); Asher Anolic and Jason Weiner (since 4/2025)
+      expense_ratio: 0.0074
+      expense_note: "Prospectus 02/28/2026 total annual operating expense (performance-adjusted management fee; was 0.63% at 12/31/2025)"
+      expense_as_of: "2026-02-28"
+      expense_source: Fidelity fund research page / fact sheet (curated)
+      expense_source_url: https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316071109
+      source: https://institutional.fidelity.com/app/funds-and-products/22/fidelity-contrafund-fcntx.html
+  - ticker: FMAGX
+    category: active
+    style: Large Growth
+    comparison: VOO
+    facts:
+      official_name: Fidelity Magellan Fund
+      share_class: Retail (FMAGX)
+      status: operating
+      inception_date: "1963-05-02"
+      benchmark: S&P 500 Index
+      objective: Capital appreciation
+      managers: Sammy Simnegar (since 2019)
+      expense_ratio: 0.0064
+      management_fee: 0.0064
+      expense_note: "Management fee varies up to +/-0.20% with performance vs the S&P 500; an older prospectus showed 0.79%"
+      expense_as_of: "2026"
+      expense_source: Fidelity fund documents (curated)
+      expense_source_url: https://fundresearch.fidelity.com/mutual-funds/analysis/316184100
+      source: https://fundresearch.fidelity.com/mutual-funds/analysis/316184100
+  - ticker: FBGRX
+    category: active
+    style: Large Growth
+    comparison: VUG
+    facts:
+      official_name: Fidelity Blue Chip Growth Fund
+      share_class: Retail (FBGRX)
+      status: operating
+      inception_date: "1987-12-31"
+      benchmark: Russell 1000 Growth Index
+      objective: Growth of capital over the long term
+      managers: Sonu Kalra (since 7/2009)
+      expense_ratio: 0.0072
+      expense_note: "Gross = net 0.72% as of 09/29/2026; was 0.61% at 09/30/2025"
+      expense_as_of: "2026-09-29"
+      expense_source: Fidelity fund research page (curated)
+      expense_source_url: https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316389303
+      source: https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316389303
+  - ticker: VWNDX
+    category: active
+    style: Large Value
+    comparison: VTV
+    facts:
+      official_name: Vanguard Windsor Fund Investor Shares
+      share_class: Investor (VWNDX); Admiral class VWNEX 0.18%
+      status: operating
+      inception_date: "1958-10-23"
+      benchmark: Russell 1000 Value Index
+      objective: Long-term capital appreciation and income
+      managers: Multi-manager - Wellington Management (since 1958), Pzena Investment Management (since 2012)
+      expense_ratio: 0.0029
+      expense_as_of: "2026-02-27"
+      expense_source: Vanguard product page (curated)
+      expense_source_url: https://advisors.vanguard.com/investments/products/vwndx/vanguard-windsor-fund-investor-shares
+      source: https://advisors.vanguard.com/investments/products/vwndx/vanguard-windsor-fund-investor-shares
+  - ticker: SPSCX
+    category: active
+    style: Small Value
+    comparison: null        # no passive small-value fund in the approved universe
+    facts:
+      official_name: Sterling Capital Behavioral Small Cap Value Equity Fund
+      share_class: Institutional (I) - $1,000,000 minimum
+      status: operating
+      inception_date: null   # official I-share inception date not confirmed on sponsor site
+      benchmark: Russell 2000 Value Index (fact sheets also show Bloomberg U.S. 2000 Value Index)
+      objective: Long-term capital appreciation (behavioral-finance-based small-cap value process)
+      managers: Robert Bridges, CFA; Robert Weller, CFA
+      expense_ratio: 0.0084
+      turnover: 0.90
+      expense_as_of: "2026"
+      expense_source: Sterling Capital fund page / expense ratio page (curated)
+      expense_source_url: https://sterlingcapital.com/investments/mutual-funds/expense-ratios/
+      source: https://sterlingcapital.com/investments/mutual-funds/equity-funds/behavioral-small-cap-value-equity-fund/i/
+  - ticker: FXAIX
+    category: passive
+    style: Large Blend
+    comparison: VOO
+    facts:
+      official_name: Fidelity 500 Index Fund
+      share_class: FXAIX
+      status: operating
+      inception_date: "1988-02-17"
+      benchmark: S&P 500 Index
+      objective: Track the total return of the S&P 500
+      managers: Geode Capital Management (sub-adviser, since 8/2003)
+      expense_ratio: 0.00015
+      expense_as_of: "2026-04-29"
+      expense_source: Fidelity summary prospectus 04/29/2026 (curated)
+      expense_source_url: https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/315911750
+      source: https://institutional.fidelity.com/app/funds-and-products/2328/fidelity-500-index-fund-fxaix.html
+  - ticker: VOO
+    category: passive
+    style: Large Blend
+    comparison: null
+    facts:
+      official_name: Vanguard S&P 500 ETF
+      share_class: ETF share class of Vanguard 500 Index Fund
+      status: operating
+      inception_date: "2010-09-07"
+      benchmark: S&P 500 Index
+      objective: Track the S&P 500 (full replication)
+      managers: null
+      expense_ratio: 0.0003
+      expense_as_of: "2026-04-28"
+      expense_source: Vanguard product page (curated)
+      expense_source_url: https://advisors.vanguard.com/investments/products/voo/vanguard-sp-500-etf
+      source: https://advisors.vanguard.com/investments/products/voo/vanguard-sp-500-etf
+  - ticker: VTI
+    category: passive
+    style: Total Market
+    comparison: null
+    facts:
+      official_name: Vanguard Morningstar Total Stock Market ETF (formerly Vanguard Total Stock Market ETF)
+      share_class: ETF share class of Vanguard Total Stock Market Index Fund
+      status: operating
+      inception_date: "2001-05-24"
+      benchmark: "Morningstar US Total Market Index (previously CRSP US Total Market Index; Vanguard sources conflict on the switch date)"
+      objective: Track the entire U.S. equity market (sampling)
+      managers: null
+      expense_ratio: 0.0003
+      expense_as_of: "2026-04-28"
+      expense_source: Vanguard product page (curated)
+      expense_source_url: https://advisors.vanguard.com/investments/products/vti/vanguard-morningstar-total-stock-market-etf
+      source: https://advisors.vanguard.com/investments/products/vti/vanguard-morningstar-total-stock-market-etf
+  - ticker: VUG
+    category: passive
+    style: Large Growth
+    comparison: null
+    expected_exposure: {HML: negative}
+    facts:
+      official_name: Vanguard Morningstar Growth ETF (formerly Vanguard Growth ETF)
+      share_class: ETF share class of Vanguard Growth Index Fund
+      status: operating
+      inception_date: "2004-01-26"
+      benchmark: "Morningstar US Large Cap Growth Index (previously CRSP US Large Cap Growth Index; sources conflict on switch date)"
+      objective: Track large-cap U.S. growth stocks
+      managers: null
+      expense_ratio: 0.0003
+      expense_as_of: "2026-04-28"
+      expense_source: Vanguard product page (curated)
+      expense_source_url: https://advisors.vanguard.com/investments/products/vug/vanguard-growth-etf
+      source: https://advisors.vanguard.com/investments/products/vug/vanguard-growth-etf
+  - ticker: VTV
+    category: passive
+    style: Large Value
+    comparison: null
+    expected_exposure: {HML: positive}
+    facts:
+      official_name: Vanguard Morningstar Value ETF (formerly Vanguard Value ETF)
+      share_class: ETF share class of Vanguard Value Index Fund
+      status: operating
+      inception_date: "2004-01-26"
+      benchmark: "Morningstar US Large Cap Value Index (previously CRSP US Large Cap Value Index; sources conflict on switch date)"
+      objective: Track large-cap U.S. value stocks
+      managers: null
+      expense_ratio: 0.0003
+      expense_as_of: "2026-04-28"
+      expense_source: Vanguard product page (curated)
+      expense_source_url: https://advisors.vanguard.com/investments/products/vtv/vanguard-value-etf
+      source: https://advisors.vanguard.com/investments/products/vtv/vanguard-value-etf
+  - ticker: SPMO
+    category: smart_beta
+    style: Momentum
+    comparison: VOO
+    expected_exposure: {UMD: positive}
+    facts:
+      official_name: Invesco S&P 500 Momentum ETF
+      share_class: ETF
+      status: operating
+      inception_date: "2015-10-09"
+      benchmark: S&P 500 Momentum Index (underlying index changed June 2019)
+      objective: Track the S&P 500 Momentum Index (rules-based smart beta)
+      managers: null
+      expense_ratio: 0.0013
+      management_fee: 0.0013
+      expense_as_of: "2026"
+      expense_source: Invesco product page (curated)
+      expense_source_url: https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html
+      source: https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html
+  - ticker: USMV
+    category: smart_beta
+    style: Minimum Volatility
+    comparison: VTI
+    expected_exposure: {MKT_RF: below_one}
+    facts:
+      official_name: iShares MSCI USA Min Vol Factor ETF
+      share_class: ETF
+      status: operating
+      inception_date: "2011-10-18"
+      benchmark: MSCI USA Minimum Volatility Index
+      objective: Track U.S. stocks with lower volatility characteristics (rules-based smart beta)
+      managers: null
+      expense_ratio: 0.0015
+      management_fee: 0.0015
+      expense_as_of: "2026-09-30"
+      expense_source: iShares fact sheet 09/30/2026 (curated)
+      expense_source_url: https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf
+      source: https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf

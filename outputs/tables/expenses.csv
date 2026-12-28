@@ -1,0 +1,13 @@
+ticker,category,expense_ratio,management_fee,turnover,expense_source,expense_source_url,expense_as_of
+FCNTX,active,0.0074,,,Fidelity fund research page / fact sheet (curated),https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316071109,2026-02-28
+FMAGX,active,0.0064,0.0064,,Fidelity fund documents (curated),https://fundresearch.fidelity.com/mutual-funds/analysis/316184100,2026
+FBGRX,active,0.0072,,,Fidelity fund research page (curated),https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316389303,2026-09-29
+VWNDX,active,0.0029,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vwndx/vanguard-windsor-fund-investor-shares,2026-02-27
+SPSCX,active,0.0084,,0.9,Sterling Capital fund page / expense ratio page (curated),https://sterlingcapital.com/investments/mutual-funds/expense-ratios/,2026
+FXAIX,passive,0.00015,,,Fidelity summary prospectus 04/29/2026 (curated),https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/315911750,2026-04-29
+VOO,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/voo/vanguard-sp-500-etf,2026-04-28
+VTI,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vti/vanguard-morningstar-total-stock-market-etf,2026-04-28
+VUG,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vug/vanguard-growth-etf,2026-04-28
+VTV,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vtv/vanguard-value-etf,2026-04-28
+SPMO,smart_beta,0.0013,0.0013,,Invesco product page (curated),https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html,2026
+USMV,smart_beta,0.0015,0.0015,,iShares fact sheet 09/30/2026 (curated),https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf,2026-09-30

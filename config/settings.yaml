@@ -1,0 +1,41 @@
+# Project-wide settings. Edit values here rather than in code.
+
+analysis:
+  window_months: 60            # primary research window (latest common 60 completed months)
+  min_months_rolling: 36       # rolling-alpha window and minimum obs warning in the dashboard
+  significance_level: 0.05
+  hac_maxlags: null            # null -> Newey-West rule floor(4*(T/100)^(2/9)) (=3 for T=60)
+  benchmark_ticker: VOO        # benchmark-relative performance is measured against this fund
+  official_return_tolerance: 0.001   # 0.10 percentage points per month (Yahoo vs N-PORT)
+  attribution_tolerance: 1.0e-10
+  fee_example_years: 10
+  fee_example_return: 0.05     # prospectus-style hypothetical 5% annual return
+
+cache:
+  # Maximum age (days) before a cached download is considered stale and re-fetched.
+  french_max_age_days: 7
+  yahoo_max_age_days: 1
+  edgar_index_max_age_days: 7  # submissions JSON / ticker map; individual filings never expire
+
+sec:
+  # The SEC requires a descriptive User-Agent with contact details for automated access.
+  # It is NOT stored here: set the environment variable named below yourself, e.g.
+  #   setx SEC_USER_AGENT "FundPerformanceResearch your_name@example.edu"
+  # If it is missing, EDGAR steps are skipped and AUM/flow analyses report "data unavailable".
+  user_agent_env_var: SEC_USER_AGENT
+  max_requests_per_second: 8
+  nport_start_year: 2019
+
+sources:
+  french_factors_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Research_Data_Factors_CSV.zip
+  french_momentum_url: https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/F-F_Momentum_Factor_CSV.zip
+  sec_mf_tickers_url: https://www.sec.gov/files/company_tickers_mf.json
+  sec_submissions_url: https://data.sec.gov/submissions/CIK{cik:010d}.json
+  sec_archives_url: https://www.sec.gov/Archives/edgar/data/{cik}/{accession_nodash}/{filename}
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  tables: outputs/tables
+  charts: outputs/charts
+  manifest: data/raw/manifest.json
