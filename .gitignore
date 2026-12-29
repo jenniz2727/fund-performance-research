@@ -5,11 +5,12 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 
-# Downloaded raw data (re-created by `python run_pipeline.py refresh`; may be large / licensed)
-data/raw/
+# Downloaded raw data (re-created by `python run_pipeline.py refresh`; large).
+# The provenance manifest is kept so the hosted dashboard can show where every dataset came from.
+data/raw/*
+!data/raw/manifest.json
 
-# Processed data are small and reproducible; keep them out of git by default
-data/processed/
+# data/processed/ (~0.4 MB) IS committed: the hosted dashboard reads it.
 
 # Local secrets / OS files
 .env

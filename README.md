@@ -96,7 +96,7 @@ Requires Python 3.12+ (developed on 3.14, Windows 11).
 cd fund-performance-research
 py -m venv .venv
 .venv\Scripts\Activate.ps1          # macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt   # runtime + tests/notebook; requirements.txt = runtime only
 ```
 
 **SEC EDGAR contact (needed for AUM, flows and prospectus fees).** The SEC requires automated
@@ -120,6 +120,12 @@ python run_pipeline.py all --force  # ignore cache freshness, re-download everyt
 python -m streamlit run app.py      # dashboard (http://localhost:8501)
 python -m pytest -q                 # tests
 ```
+
+**Hosted dashboard (Streamlit Community Cloud).** The repository includes `data/processed/`, the
+output tables and the provenance manifest, so the dashboard runs straight from GitHub with no
+downloads. The hosted copy is read-only: the refresh button is hidden, and it is updated by running
+`python run_pipeline.py all` locally and pushing to GitHub. Set `FPR_READ_ONLY=1` or `0` to override
+the automatic detection.
 
 **Caching** (`config/settings.yaml`):
 - French files are re-checked after 7 days with a conditional request, so unchanged files return HTTP 304 and are not downloaded again.

@@ -1,11 +1,12 @@
 """Interactive dashboard: python -m streamlit run app.py
 
 Reads processed data and analysis outputs only (no network access on page load). The sidebar
-"Refresh data" button re-runs the full pipeline.
+"Refresh data" button re-runs the full pipeline. It is hidden in the hosted read-only copy.
 """
 from __future__ import annotations
 
 import json
+import os
 
 import numpy as np
 import pandas as pd
@@ -20,6 +21,10 @@ from src.config import ROOT, load_funds, path
 st.set_page_config(page_title="Fund Factor Performance Research", layout="wide")
 
 TABLES = path("tables")
+# Streamlit Community Cloud runs apps from /mount/src/<repo>. There the app is read-only: a refresh
+# would run without the SEC contact setting on a temporary server. FPR_READ_ONLY=1/0 overrides.
+_env = os.environ.get("FPR_READ_ONLY")
+READ_ONLY = (_env == "1") if _env in ("0", "1") else ROOT.as_posix().startswith("/mount/src/")
 CATS = {f["ticker"]: f["category"] for f in load_funds()}
 CAT_LABEL = viz.CATEGORY_LABELS
 
@@ -108,7 +113,10 @@ with st.sidebar:
     st.divider()
     st.caption(f"Last data refresh: {(meta.get('last_refresh') or 'unknown')[:19].replace('T', ' ')} UTC")
     st.caption(f"Analysis run: {meta['analysis_run_at'][:19].replace('T', ' ')} UTC")
-    if st.button("Refresh data now", help="Re-download stale data (cache-aware) and re-run all analyses."):
+    if READ_ONLY:
+        st.caption("Read-only hosted copy: results are refreshed by re-running the pipeline locally "
+                   "and pushing to GitHub.")
+    elif st.button("Refresh data now", help="Re-download stale data (cache-aware) and re-run all analyses."):
         with st.spinner("Refreshing data and re-running the analysis (this can take a few minutes)..."):
             import run_pipeline
             run_pipeline.main(["all"])

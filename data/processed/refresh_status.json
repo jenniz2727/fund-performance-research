@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-12-29T01:12:28.177547+00:00",
+  "errors": {},
+  "warnings": [],
+  "factors_period": "1927-01 to 2026-10",
+  "edgar": "ok (12 funds with N-PORT data, 12 with prospectus fees)",
+  "finished_at": "2026-12-29T01:13:38.005912+00:00"
+}

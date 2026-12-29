@@ -1,0 +1,345 @@
+{
+  "FCNTX": {
+    "ticker": "FCNTX",
+    "retrieved_at": "2026-12-28T07:04:30.582519+00:00",
+    "info": {
+      "longName": "Fidelity Contrafund",
+      "shortName": "Fidelity Contra Fund",
+      "quoteType": "MUTUALFUND",
+      "totalAssets": 169700835328,
+      "netExpenseRatio": 0.74,
+      "annualReportExpenseRatio": 0.0074,
+      "fundInceptionDate": -82944000,
+      "longBusinessSummary": "The fund normally invests primarily in common stocks. It invests in securities of companies whose value the advisor believes is not fully recognized by the public. The fund invests in domestic and foreign issuers. It invests in either \"growth\" stocks or \"value\" stocks or both. The advisor uses fundamental analysis of factors such as each issuer's financial condition and industry position, as well as market and economic conditions to select investments.",
+      "yield": 0.0,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0074,
+      "Annual Holdings Turnover": "<NA>",
+      "Total Net Assets": "<NA>"
+    },
+    "fund_overview": {
+      "categoryName": null,
+      "family": "Fidelity Investments",
+      "legalType": null
+    },
+    "description": "The fund normally invests primarily in common stocks. It invests in securities of companies whose value the advisor believes is not fully recognized by the public. The fund invests in domestic and foreign issuers. It invests in either \"growth\" stocks or \"value\" stocks or both. The advisor uses fundamental analysis of factors such as each issuer's financial condition and industry position, as well as market and economic conditions to select investments."
+  },
+  "FMAGX": {
+    "ticker": "FMAGX",
+    "retrieved_at": "2026-12-28T07:04:31.204177+00:00",
+    "info": {
+      "longName": "Fidelity Magellan",
+      "shortName": "Fidelity Magellan",
+      "quoteType": "MUTUALFUND",
+      "totalAssets": 31319361536,
+      "netExpenseRatio": 0.64,
+      "annualReportExpenseRatio": 0.0064,
+      "fundInceptionDate": 1210291200,
+      "longBusinessSummary": "The fund invests primarily in common stocks. It invests in domestic and foreign issuers. The fund invests in either \"growth\" stocks or \"value\" stocks or both. The adviser uses fundamental analysis of factors such as each issuer's financial condition and industry position, as well as market and economic conditions, to select investments.",
+      "yield": 0.0,
+      "trailingAnnualDividendYield": 0.0032206117,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0064,
+      "Annual Holdings Turnover": "<NA>",
+      "Total Net Assets": "<NA>"
+    },
+    "fund_overview": {
+      "categoryName": null,
+      "family": "Fidelity Investments",
+      "legalType": null
+    },
+    "description": "The fund invests primarily in common stocks. It invests in domestic and foreign issuers. The fund invests in either \"growth\" stocks or \"value\" stocks or both. The adviser uses fundamental analysis of factors such as each issuer's financial condition and industry position, as well as market and economic conditions, to select investments."
+  },
+  "FBGRX": {
+    "ticker": "FBGRX",
+    "retrieved_at": "2026-12-28T07:04:31.754780+00:00",
+    "info": {
+      "longName": "Fidelity Blue Chip Growth",
+      "shortName": "Fidelity Blue Chip Growth Fund",
+      "quoteType": "MUTUALFUND",
+      "totalAssets": 96684679168,
+      "netExpenseRatio": 0.72,
+      "annualReportExpenseRatio": 0.0072000003,
+      "fundInceptionDate": 1210291200,
+      "longBusinessSummary": "The fund invests primarily in common stocks. It normally invests at least 80% of assets in blue chip companies (companies that, in Fidelity Management & Research Company LLC (FMR)'s view, are well-known, well-established and well-capitalized), which generally have large or medium market capitalizations. It invests in securities of domestic and foreign issuers. The fund uses fundamental analysis of factors such as each issuer's financial condition and industry position, as well as market and economic conditions, to select investments. The fund is non-diversified.",
+      "yield": 0.0,
+      "trailingAnnualDividendYield": 0.0,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0072000003,
+      "Annual Holdings Turnover": "<NA>",
+      "Total Net Assets": "<NA>"
+    },
+    "fund_overview": {
+      "categoryName": null,
+      "family": "Fidelity Investments",
+      "legalType": null
+    },
+    "description": "The fund invests primarily in common stocks. It normally invests at least 80% of assets in blue chip companies (companies that, in Fidelity Management & Research Company LLC (FMR)'s view, are well-known, well-established and well-capitalized), which generally have large or medium market capitalizations. It invests in securities of domestic and foreign issuers. The fund uses fundamental analysis of factors such as each issuer's financial condition and industry position, as well as market and economic conditions, to select investments. The fund is non-diversified."
+  },
+  "VWNDX": {
+    "ticker": "VWNDX",
+    "retrieved_at": "2026-12-28T07:04:32.418236+00:00",
+    "info": {
+      "longName": "Vanguard Windsor Investor Shares",
+      "shortName": "Vanguard Windsor Fund",
+      "quoteType": "MUTUALFUND",
+      "totalAssets": 25025335296,
+      "netExpenseRatio": 0.29,
+      "annualReportExpenseRatio": 0.0029,
+      "fundInceptionDate": 1005523200,
+      "longBusinessSummary": "The fund invests mainly in large- and mid-capitalization companies whose stocks are considered by an advisor to be undervalued. Undervalued stocks are generally those that are out of favor with investors and that the advisor believes are trading at prices that are below average in relation to measures such as earnings and book value. It uses multiple investment advisors.",
+      "yield": 0.0153,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0029,
+      "Annual Holdings Turnover": "<NA>",
+      "Total Net Assets": "<NA>"
+    },
+    "fund_overview": {
+      "categoryName": "Large Value",
+      "family": "Vanguard",
+      "legalType": null
+    },
+    "description": "The fund invests mainly in large- and mid-capitalization companies whose stocks are considered by an advisor to be undervalued. Undervalued stocks are generally those that are out of favor with investors and that the advisor believes are trading at prices that are below average in relation to measures such as earnings and book value. It uses multiple investment advisors."
+  },
+  "SPSCX": {
+    "ticker": "SPSCX",
+    "retrieved_at": "2026-12-28T07:04:32.880198+00:00",
+    "info": {
+      "longName": "Sterling Capital Behav Sm Cp Val Eq Intl",
+      "shortName": "Sterling Capital Behavioral Sma",
+      "quoteType": "MUTUALFUND",
+      "totalAssets": 80057248,
+      "netExpenseRatio": 0.84,
+      "annualReportExpenseRatio": 0.0084,
+      "fundInceptionDate": 852163200,
+      "longBusinessSummary": "Under normal circumstances, the fund invests at least 80% of its net assets plus borrowings for investment purposes in the equity securities of small capitalization companies. Small capitalization companies are defined as companies with market capitalizations within the range of those companies in the Bloomberg U.S. 2000\u00ae Index at the time of purchase.",
+      "yield": 0.0058,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0084,
+      "Annual Holdings Turnover": "<NA>",
+      "Total Net Assets": "<NA>"
+    },
+    "fund_overview": {
+      "categoryName": "Small Value",
+      "family": "Sterling Capital Funds",
+      "legalType": null
+    },
+    "description": "Under normal circumstances, the fund invests at least 80% of its net assets plus borrowings for investment purposes in the equity securities of small capitalization companies. Small capitalization companies are defined as companies with market capitalizations within the range of those companies in the Bloomberg U.S. 2000\u00ae Index at the time of purchase."
+  },
+  "FXAIX": {
+    "ticker": "FXAIX",
+    "retrieved_at": "2026-12-28T07:04:33.252701+00:00",
+    "info": {
+      "longName": "Fidelity 500 Index",
+      "shortName": "Fidelity 500 Index Fund",
+      "quoteType": "MUTUALFUND",
+      "totalAssets": 832095322112,
+      "netExpenseRatio": 0.015,
+      "annualReportExpenseRatio": 0.00014999999,
+      "fundInceptionDate": 1304467200,
+      "longBusinessSummary": "The fund is normally investing at least 80% of assets in common stocks included in the S&P 500\u00ae Index. The S&P 500 \u00ae Index is a market capitalization-weighted index of 500 common stocks that represents the performance of the large-capitalization segment of the U.S. market.",
+      "yield": 0.011,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.00014999999,
+      "Annual Holdings Turnover": "<NA>",
+      "Total Net Assets": "<NA>"
+    },
+    "fund_overview": {
+      "categoryName": "Large Blend",
+      "family": "Fidelity Investments",
+      "legalType": null
+    },
+    "description": "The fund is normally investing at least 80% of assets in common stocks included in the S&P 500\u00ae Index. The S&P 500 \u00ae Index is a market capitalization-weighted index of 500 common stocks that represents the performance of the large-capitalization segment of the U.S. market."
+  },
+  "VOO": {
+    "ticker": "VOO",
+    "retrieved_at": "2026-12-28T07:04:33.622227+00:00",
+    "info": {
+      "longName": "Vanguard S&P 500 ETF",
+      "shortName": "Vanguard S&P 500 ETF",
+      "fundFamily": "Vanguard",
+      "category": "Large Blend",
+      "legalType": "Exchange Traded Fund",
+      "quoteType": "ETF",
+      "totalAssets": 1724896116736,
+      "netExpenseRatio": 0.03,
+      "fundInceptionDate": 1466726400,
+      "longBusinessSummary": "The fund manager employs an indexing investment approach designed to track the performance of the Standard & Poor's 500 Index, a widely recognized benchmark of U.S. stock market performance that is dominated by the stocks of large U.S. companies. The advisor attempts to replicate the target index by investing all, or substantially all, of its assets in the stocks that make up the index, holding each stock in approximately the same proportion as its weighting in the index. The fund is non-diversified.",
+      "yield": 0.011,
+      "trailingAnnualDividendYield": 0.008050163,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.00029999999,
+      "Annual Holdings Turnover": 0.02,
+      "Total Net Assets": 473299.16
+    },
+    "fund_overview": {
+      "categoryName": "Large Blend",
+      "family": "Vanguard",
+      "legalType": "Exchange Traded Fund"
+    },
+    "description": "The fund manager employs an indexing investment approach designed to track the performance of the Standard & Poor's 500 Index, a widely recognized benchmark of U.S. stock market performance that is dominated by the stocks of large U.S. companies. The advisor attempts to replicate the target index by investing all, or substantially all, of its assets in the stocks that make up the index, holding each stock in approximately the same proportion as its weighting in the index. The fund is non-diversified."
+  },
+  "VTI": {
+    "ticker": "VTI",
+    "retrieved_at": "2026-12-28T07:04:34.061097+00:00",
+    "info": {
+      "longName": "Vanguard Morningstar Total Stock Market ETF",
+      "shortName": "Vanguard Morningstar Total Stoc",
+      "fundFamily": "Vanguard",
+      "category": "Large Blend",
+      "legalType": "Exchange Traded Fund",
+      "quoteType": "ETF",
+      "totalAssets": 1772868993024,
+      "netExpenseRatio": 0.03,
+      "fundInceptionDate": 1466985600,
+      "longBusinessSummary": "The fund manager employs an indexing investment approach designed to track the performance of the CRSP U.S. Total Market Index (the \u201cTarget Index\u201d), which represents 100% of the investable U.S. stock market, as determined by the index provider. Under normal circumstances, the fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target index.",
+      "yield": 0.0109,
+      "trailingAnnualDividendYield": 0.0077379807,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.00029999999,
+      "Annual Holdings Turnover": 0.03,
+      "Total Net Assets": 308812.2
+    },
+    "fund_overview": {
+      "categoryName": "Large Blend",
+      "family": "Vanguard",
+      "legalType": "Exchange Traded Fund"
+    },
+    "description": "The fund manager employs an indexing investment approach designed to track the performance of the CRSP U.S. Total Market Index (the \u201cTarget Index\u201d), which represents 100% of the investable U.S. stock market, as determined by the index provider. Under normal circumstances, the fund invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target index."
+  },
+  "VUG": {
+    "ticker": "VUG",
+    "retrieved_at": "2026-12-28T07:04:34.493649+00:00",
+    "info": {
+      "longName": "Vanguard Morningstar Growth ETF",
+      "shortName": "Vanguard Morningstar Growth ETF",
+      "fundFamily": "Vanguard",
+      "category": "Large Growth",
+      "legalType": "Exchange Traded Fund",
+      "quoteType": "ETF",
+      "totalAssets": 358819233792,
+      "netExpenseRatio": 0.03,
+      "fundInceptionDate": 1075075200,
+      "longBusinessSummary": "The fund manager employs an indexing investment approach designed to track the performance of the target index, a broadly diversified index made up of the growth stocks of large U.S. companies, as determined by the index provider. Under normal circumstances, it invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target index.",
+      "yield": 0.0042,
+      "trailingAnnualDividendYield": 0.018565401,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.00029999999,
+      "Annual Holdings Turnover": 0.12,
+      "Total Net Assets": 1088503.1
+    },
+    "fund_overview": {
+      "categoryName": "Large Growth",
+      "family": "Vanguard",
+      "legalType": "Exchange Traded Fund"
+    },
+    "description": "The fund manager employs an indexing investment approach designed to track the performance of the target index, a broadly diversified index made up of the growth stocks of large U.S. companies, as determined by the index provider. Under normal circumstances, it invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target index."
+  },
+  "VTV": {
+    "ticker": "VTV",
+    "retrieved_at": "2026-12-28T07:04:34.905279+00:00",
+    "info": {
+      "longName": "Vanguard Morningstar Value ETF",
+      "shortName": "Vanguard Morningstar Value ETF",
+      "fundFamily": "Vanguard",
+      "category": "Large Value",
+      "legalType": "Exchange Traded Fund",
+      "quoteType": "ETF",
+      "totalAssets": 261759991808,
+      "netExpenseRatio": 0.03,
+      "fundInceptionDate": 1075075200,
+      "longBusinessSummary": "The fund manager employs an indexing investment approach designed to track the target index, a broadly diversified index made up of the value stocks of large U.S. companies, as determined by the index provider. Under normal circumstances, it invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target index.",
+      "yield": 0.0187,
+      "trailingAnnualDividendYield": 0.013719031,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.00029999999,
+      "Annual Holdings Turnover": 0.08,
+      "Total Net Assets": 167411.27
+    },
+    "fund_overview": {
+      "categoryName": "Large Value",
+      "family": "Vanguard",
+      "legalType": "Exchange Traded Fund"
+    },
+    "description": "The fund manager employs an indexing investment approach designed to track the target index, a broadly diversified index made up of the value stocks of large U.S. companies, as determined by the index provider. Under normal circumstances, it invests at least 80% of its net assets, plus the amount of any borrowings for investment purposes, in the stocks that make up the target index."
+  },
+  "SPMO": {
+    "ticker": "SPMO",
+    "retrieved_at": "2026-12-28T07:04:35.269956+00:00",
+    "info": {
+      "longName": "Invesco S&P 500 Momentum ETF",
+      "shortName": "Invesco S&P 500 Momentum ETF",
+      "fundFamily": "Invesco",
+      "category": "Large Blend",
+      "legalType": "Exchange Traded Fund",
+      "quoteType": "ETF",
+      "totalAssets": 19845556224,
+      "netExpenseRatio": 0.13,
+      "fundInceptionDate": 1444348800,
+      "longBusinessSummary": "The fund generally will invest at least 90% of its total assets in the securities that comprise the underlying index. The underlying index is designed to measure the performance of approximately 100 stocks in the S&P 500\u00ae Index that have the highest \"momentum score.\" In general, momentum is the tendency of an investment to exhibit persistence in its relative performance; a \"momentum style\" of investing emphasizes investing in securities that have had better recent performance compared to other securities. It is non-diversified.",
+      "yield": 0.0087,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0013,
+      "Annual Holdings Turnover": 0.69,
+      "Total Net Assets": 405948.66
+    },
+    "fund_overview": {
+      "categoryName": "Large Blend",
+      "family": "Invesco",
+      "legalType": "Exchange Traded Fund"
+    },
+    "description": "The fund generally will invest at least 90% of its total assets in the securities that comprise the underlying index. The underlying index is designed to measure the performance of approximately 100 stocks in the S&P 500\u00ae Index that have the highest \"momentum score.\" In general, momentum is the tendency of an investment to exhibit persistence in its relative performance; a \"momentum style\" of investing emphasizes investing in securities that have had better recent performance compared to other securities. It is non-diversified."
+  },
+  "USMV": {
+    "ticker": "USMV",
+    "retrieved_at": "2026-12-28T07:04:35.680907+00:00",
+    "info": {
+      "longName": "iShares MSCI USA Min Vol Factor ETF",
+      "shortName": "iShares MSCI USA Min Vol Factor",
+      "fundFamily": "iShares",
+      "category": "Large Blend",
+      "legalType": "Exchange Traded Fund",
+      "quoteType": "ETF",
+      "totalAssets": 24024406016,
+      "netExpenseRatio": 0.15,
+      "fundInceptionDate": 1318896000,
+      "longBusinessSummary": "The underlying index is designed to measure the performance of large- and mid-capitalization U.S. equity securities that, in the aggregate, reflect the performance of a minimum volatility strategy and, relative to the MSCI USA Index, have higher favorable environmental, social, and governance (\u201cESG\u201d) characteristics and lower carbon exposure. The fund generally will invest at least 90% of its assets in the components of the underlying index.",
+      "yield": 0.0138,
+      "trailingAnnualDividendYield": 0.0,
+      "currency": "USD"
+    },
+    "fund_operations": {
+      "Annual Report Expense Ratio": 0.0015,
+      "Annual Holdings Turnover": 0.22,
+      "Total Net Assets": 144408.22
+    },
+    "fund_overview": {
+      "categoryName": "Large Blend",
+      "family": "iShares",
+      "legalType": "Exchange Traded Fund"
+    },
+    "description": "The underlying index is designed to measure the performance of large- and mid-capitalization U.S. equity securities that, in the aggregate, reflect the performance of a minimum volatility strategy and, relative to the MSCI USA Index, have higher favorable environmental, social, and governance (\u201cESG\u201d) characteristics and lower carbon exposure. The fund generally will invest at least 90% of its assets in the components of the underlying index."
+  }
+}
