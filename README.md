@@ -208,8 +208,9 @@ Passive funds are evaluated separately on tracking quality, expenses and whether
 - percent-vs-decimal units for returns, factors and RF
 - fund/factor date alignment
 - own total return vs Yahoo Adj Close
-- **Yahoo-derived vs fund-reported N-PORT monthly returns** (tolerance 0.10 pp)
-- AUM definition (series vs share class; Yahoo vs N-PORT) and quarter-end reconstruction error
+- **Yahoo-derived vs fund-reported N-PORT monthly returns.** Mutual funds: every month within 0.10 pp. ETFs: Yahoo uses the market price and N-PORT uses NAV, so single months differ by the change in the premium/discount. ETFs therefore pass if the average gap is below 0.02 pp a month and the cumulative gap stays within 1%. In the current data the largest cumulative gap is 0.41% (SPMO), and the month-to-month gaps reverse (autocorrelation about −0.4).
+- AUM definition (series vs share class; Yahoo vs N-PORT) and quarter-end reconstruction error. Median errors are below 0.1%. The few larger quarters (FMAGX 2021-06, SPSCX 2022-09) may reflect events N-PORT does not report as sales or redemptions, such as a fund merger or an in-kind transfer. This has not been verified.
+- *(manual, 2026-12-28; not part of the automated report)* prospectus expense ratios from SEC inline XBRL vs the hand-checked sponsor values in `funds.yaml`: all 12 agreed.
 - regression rank and conditioning
 - attribution reconciliation
 - calendar-year returns vs published figures, when added to `funds.yaml`
@@ -226,6 +227,7 @@ Passive funds are evaluated separately on tracking quality, expenses and whether
   - manager changes and market regimes are not modelled;
   - only ~7 years of public N-PORT data are available.
 - **Yahoo Finance** is an unofficial data source. Its returns are therefore validated against fund-reported N-PORT returns, and its fund facts are used only as labelled fallbacks.
+- **N-PORT flow signs.** Filers do not all use the same sign for redemptions: the SPSCX and USMV trusts report them as negative numbers. The pipeline stores sales and redemptions as magnitudes and flags the affected months (`flow_sign_normalized`).
 - **Index changes.** VTI, VUG and VTV switched from CRSP to Morningstar benchmarks, possibly inside the research window, which could shift their factor loadings.
 - **Expense ratios are current values.** Several changed during the window; FMAGX's management fee, for example, includes a performance adjustment. Gross alpha uses today's ratio.
 - **Synthetic data** appear only in `tests/` to check the software and are never presented as results.

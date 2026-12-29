@@ -1,51 +1,51 @@
 check,scope,status,detail
 ticker validity,FCNTX,PASS,"11,842 daily rows 1980-01-02 to 2026-12-24"
 duplicate dates,FCNTX,PASS,0 duplicated daily dates
-data freshness,FCNTX,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,FCNTX,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,FCNTX,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,FMAGX,PASS,"11,842 daily rows 1980-01-02 to 2026-12-24"
 duplicate dates,FMAGX,PASS,0 duplicated daily dates
-data freshness,FMAGX,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,FMAGX,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,FMAGX,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,FBGRX,PASS,"9,820 daily rows 1987-12-31 to 2026-12-24"
 duplicate dates,FBGRX,PASS,0 duplicated daily dates
-data freshness,FBGRX,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,FBGRX,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,FBGRX,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,VWNDX,PASS,"11,842 daily rows 1980-01-02 to 2026-12-24"
 duplicate dates,VWNDX,PASS,0 duplicated daily dates
-data freshness,VWNDX,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,VWNDX,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,VWNDX,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,SPSCX,PASS,"7,544 daily rows 1996-12-31 to 2026-12-24"
 duplicate dates,SPSCX,PASS,0 duplicated daily dates
-data freshness,SPSCX,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,SPSCX,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,SPSCX,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,FXAIX,PASS,"3,935 daily rows 2011-05-04 to 2026-12-24"
 duplicate dates,FXAIX,PASS,0 duplicated daily dates
-data freshness,FXAIX,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,FXAIX,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,FXAIX,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,VOO,PASS,"4,099 daily rows 2010-09-09 to 2026-12-24"
 duplicate dates,VOO,PASS,0 duplicated daily dates
-data freshness,VOO,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,VOO,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,VOO,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,VTI,PASS,"6,420 daily rows 2001-06-15 to 2026-12-24"
 duplicate dates,VTI,PASS,0 duplicated daily dates
-data freshness,VTI,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,VTI,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,VTI,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,VUG,PASS,"5,763 daily rows 2004-01-30 to 2026-12-24"
 duplicate dates,VUG,PASS,0 duplicated daily dates
-data freshness,VUG,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,VUG,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,VUG,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,VTV,PASS,"5,763 daily rows 2004-01-30 to 2026-12-24"
 duplicate dates,VTV,PASS,0 duplicated daily dates
-data freshness,VTV,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,VTV,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,VTV,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,SPMO,PASS,"2,818 daily rows 2015-10-12 to 2026-12-24"
 duplicate dates,SPMO,PASS,0 duplicated daily dates
-data freshness,SPMO,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,SPMO,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,SPMO,PASS,no daily total return beyond +/-25% (last 7y)
 ticker validity,USMV,PASS,"3,817 daily rows 2011-10-20 to 2026-12-24"
 duplicate dates,USMV,PASS,0 duplicated daily dates
-data freshness,USMV,PASS,last observation 2026-12-24 (4 days before retrieval)
+data freshness,USMV,PASS,last observation 2026-12-24 (5 days before retrieval)
 suspicious price adjustments,USMV,PASS,no daily total return beyond +/-25% (last 7y)
 missing observations,FCNTX,PASS,0 missing months in research window 2021-11-2026-10
 historical coverage,FCNTX,PASS,60 of 60 required months; full history starts 1980-02
@@ -147,4 +147,32 @@ return attribution reconciliation,VTV,PASS,arithmetic return - (factor-implied +
 return attribution reconciliation,SPMO,PASS,arithmetic return - (factor-implied + alpha) = -2.48e-14
 return attribution reconciliation,USMV,PASS,arithmetic return - (factor-implied + alpha) = -2.01e-14
 AUM definition,all,INFO,Capacity analysis uses SERIES-level net assets from Form N-PORT (all share classes of the fund). Yahoo 'totalAssets' is shown only as a dated snapshot and may use a different definition.
-official return reconciliation,all,WARN,N-PORT returns not available (SEC_USER_AGENT not set or EDGAR unreachable)
+AUM reconstruction vs reported quarter-end,FBGRX,PASS,"28 quarters; median |error| 0.05%, max 0.62%"
+AUM reconstruction vs reported quarter-end,FCNTX,PASS,"28 quarters; median |error| 0.06%, max 0.70%"
+AUM reconstruction vs reported quarter-end,FMAGX,WARN,"28 quarters; median |error| 0.08%, max 7.14%"
+AUM reconstruction vs reported quarter-end,SPSCX,WARN,"28 quarters; median |error| 0.04%, max 5.73%"
+AUM reconstruction vs reported quarter-end,VWNDX,PASS,"28 quarters; median |error| 0.05%, max 1.44%"
+AUM definition consistency,FBGRX,PASS,Yahoo totalAssets / N-PORT net assets (2026-10) = 0.99
+AUM definition consistency,FCNTX,PASS,Yahoo totalAssets / N-PORT net assets (2026-09) = 0.93
+AUM definition consistency,FMAGX,PASS,Yahoo totalAssets / N-PORT net assets (2026-09) = 0.86
+AUM definition consistency,FXAIX,PASS,Yahoo totalAssets / N-PORT net assets (2026-08) = 0.97
+AUM definition consistency,SPMO,PASS,Yahoo totalAssets / N-PORT net assets (2026-08) = 0.89
+AUM definition consistency,SPSCX,PASS,Yahoo totalAssets / N-PORT net assets (2026-09) = 1.01
+AUM definition consistency,USMV,PASS,Yahoo totalAssets / N-PORT net assets (2026-10) = 1.00
+AUM definition consistency,VOO,PASS,Yahoo totalAssets / N-PORT net assets (2026-09) = 1.00
+AUM definition consistency,VTI,WARN,Yahoo totalAssets / N-PORT net assets (2026-09) = 0.76 - definitions differ (share class vs series?)
+AUM definition consistency,VTV,PASS,Yahoo totalAssets / N-PORT net assets (2026-09) = 1.04
+AUM definition consistency,VUG,PASS,Yahoo totalAssets / N-PORT net assets (2026-09) = 0.91
+AUM definition consistency,VWNDX,PASS,Yahoo totalAssets / N-PORT net assets (2026-10) = 0.99
+official return reconciliation,FCNTX,PASS,"59 overlapping months; mean |diff| 0.003 pp, max 0.044 pp; 0 months beyond 0.10 pp"
+official return reconciliation,FMAGX,WARN,"59 overlapping months; mean |diff| 0.004 pp, max 0.108 pp; 1 months beyond 0.10 pp"
+official return reconciliation,FBGRX,PASS,"60 overlapping months; mean |diff| 0.003 pp, max 0.022 pp; 0 months beyond 0.10 pp"
+official return reconciliation,VWNDX,PASS,"60 overlapping months; mean |diff| 0.003 pp, max 0.046 pp; 0 months beyond 0.10 pp"
+official return reconciliation,SPSCX,PASS,"59 overlapping months; mean |diff| 0.001 pp, max 0.005 pp; 0 months beyond 0.10 pp"
+official return reconciliation,FXAIX,PASS,"58 overlapping months; mean |diff| 0.002 pp, max 0.005 pp; 0 months beyond 0.10 pp"
+official return reconciliation,VOO,PASS,"ETF market-price returns vs N-PORT NAV returns. 59 overlapping months; mean |diff| 0.049 pp, max 0.132 pp; 2 months beyond 0.10 pp; mean signed diff +0.0011 pp, max cumulative gap 0.14%, month-to-month autocorrelation -0.29 (negative = premium/discount reverting)"
+official return reconciliation,VTI,PASS,"ETF market-price returns vs N-PORT NAV returns. 59 overlapping months; mean |diff| 0.041 pp, max 0.138 pp; 4 months beyond 0.10 pp; mean signed diff +0.0002 pp, max cumulative gap 0.11%, month-to-month autocorrelation -0.27 (negative = premium/discount reverting)"
+official return reconciliation,VUG,PASS,"ETF market-price returns vs N-PORT NAV returns. 59 overlapping months; mean |diff| 0.059 pp, max 0.226 pp; 10 months beyond 0.10 pp; mean signed diff +0.0011 pp, max cumulative gap 0.23%, month-to-month autocorrelation -0.45 (negative = premium/discount reverting)"
+official return reconciliation,VTV,PASS,"ETF market-price returns vs N-PORT NAV returns. 59 overlapping months; mean |diff| 0.040 pp, max 0.151 pp; 3 months beyond 0.10 pp; mean signed diff +0.0009 pp, max cumulative gap 0.15%, month-to-month autocorrelation -0.35 (negative = premium/discount reverting)"
+official return reconciliation,SPMO,PASS,"ETF market-price returns vs N-PORT NAV returns. 58 overlapping months; mean |diff| 0.090 pp, max 0.443 pp; 16 months beyond 0.10 pp; mean signed diff -0.0004 pp, max cumulative gap 0.41%, month-to-month autocorrelation -0.46 (negative = premium/discount reverting)"
+official return reconciliation,USMV,PASS,"ETF market-price returns vs N-PORT NAV returns. 60 overlapping months; mean |diff| 0.041 pp, max 0.131 pp; 2 months beyond 0.10 pp; mean signed diff +0.0010 pp, max cumulative gap 0.09%, month-to-month autocorrelation -0.51 (negative = premium/discount reverting)"

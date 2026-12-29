@@ -404,6 +404,7 @@ class EdgarClient:
         self._last = 0.0
         self.index_max_age = s["cache"]["edgar_index_max_age_days"]
         self.raw = path("raw") / "edgar"
+        self._unsaved = 0
 
     def _throttle(self) -> None:
         wait = self.min_interval - (time.monotonic() - self._last)
@@ -411,13 +412,22 @@ class EdgarClient:
             time.sleep(wait)
         self._last = time.monotonic()
 
+    def _downloaded(self, autosave_every: int = 10) -> None:
+        """Save the manifest every few downloads so an interrupted run can resume from the cache."""
+        self._unsaved += 1
+        if self._unsaved >= autosave_every:
+            self.manifest.save()
+            self._unsaved = 0
+
     def get(self, key: str, url: str, dest: Path, max_age_days: float | None,
             meta: dict[str, Any] | None = None) -> bytes:
         if not self.force and dest.exists() and self.manifest.is_fresh(key, max_age_days):
             return dest.read_bytes()
         self._throttle()
-        return cached_download(key, url, dest, self.manifest, self.session, max_age_days,
+        data = cached_download(key, url, dest, self.manifest, self.session, max_age_days,
                                self.force, meta=meta)
+        self._downloaded()
+        return data
 
     def get_partial(self, key: str, url: str, dest: Path, stop_marker: bytes,
                     meta: dict[str, Any] | None = None, max_bytes: int = 30_000_000) -> bytes:
@@ -450,6 +460,7 @@ class EdgarClient:
         self.manifest.record(key, source_url=url, local_path=relpath(dest),
                              retrieved_at=utc_now().isoformat(), sha256=sha256_bytes(data),
                              partial_download=truncated, **(meta or {}))
+        self._downloaded()
         return data
 
     # ------------------------------------------------------------------ lookups
@@ -590,6 +601,13 @@ def nport_records_to_frames(
         monthly = monthly.drop_duplicates("month", keep="last").set_index("month").sort_index()
         for c in ("sales", "reinvestment", "redemption"):
             monthly[c] = pd.to_numeric(monthly[c], errors="coerce")
+        # N-PORT Item B.6 asks for sales and redemptions as amounts, but some filers (e.g. the
+        # SPSCX and USMV trusts) report redemptions as negative numbers. Every formula here
+        # computes sales - redemptions, so store both as magnitudes and keep a flag.
+        neg = (monthly["redemption"] < 0) | (monthly["sales"] < 0)
+        monthly["flow_sign_normalized"] = neg
+        monthly["sales"] = monthly["sales"].abs()
+        monthly["redemption"] = monthly["redemption"].abs()
     return assets, monthly
 
 
@@ -694,10 +712,17 @@ def parse_prospectus_fees(html: bytes, class_id: str, series_id: str) -> dict[st
 
 
 def fetch_prospectus_fee_history(client: EdgarClient, ticker: str, series_id: str, class_id: str,
-                                 cik: int, max_filings: int = 8) -> pd.DataFrame:
-    """Fee facts from the series' recent 485BPOS / 497K filings (one row per filing)."""
+                                 cik: int, max_filings: int = 8,
+                                 max_attempts: int = 12) -> pd.DataFrame:
+    """Fee facts from the series' recent 485BPOS / 497K filings (one row per filing).
+
+    Only the ``max_attempts`` most recent filings are examined. Older prospectuses predate inline
+    XBRL and cannot be parsed, and large fund families have hundreds of them, so without this
+    cap the search would download every historical filing.
+    """
     filings = client.series_filings(series_id, "485BPOS") + client.series_filings(series_id, "497K")
-    filings = sorted(filings, key=lambda f: f["filing_date"], reverse=True)
+    unique = {f["accession"]: f for f in filings}      # the browse feed can list a filing twice
+    filings = sorted(unique.values(), key=lambda f: f["filing_date"], reverse=True)[:max_attempts]
     rows = []
     for f in filings:
         if len(rows) >= max_filings:

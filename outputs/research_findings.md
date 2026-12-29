@@ -1,6 +1,6 @@
 # Research findings
 
-*Generated automatically from `outputs/tables/` on 2026-12-28. Research window: **2021-11 to 2026-10 (60 months)**, the latest 60 months for which all 12 funds and the Fama-French factors are available (factors published through 2026-10). Returns are monthly total returns, net of fund expenses.*
+*Generated automatically from `outputs/tables/` on 2026-12-29. Research window: **2021-11 to 2026-10 (60 months)**, the latest 60 months for which all 12 funds and the Fama-French factors are available (factors published through 2026-10). Returns are monthly total returns, net of fund expenses.*
 
 All results are estimates from a single 5-year sample of 12 hand-picked funds. 'Significant' means p < 0.05 using Newey-West (HAC) standard errors unless stated otherwise.
 
@@ -43,11 +43,11 @@ Largest style tilt by active fund (FFC beta): FCNTX HML -0.24; FMAGX HML -0.24; 
 
 | Fund | Expense ratio | Cost per $10,000/yr | Net FFC alpha | Approx. gross alpha | Expense source |
 |---|---|---|---|---|---|
-| FCNTX | 0.74% | $74 | +2.59% | +3.33% | Fidelity fund research page / fact sheet (curated) |
-| FMAGX | 0.64% | $64 | -2.98% | -2.34% | Fidelity fund documents (curated) |
-| FBGRX | 0.72% | $72 | +3.93% | +4.65% | Fidelity fund research page (curated) |
-| VWNDX | 0.29% | $29 | -1.98% | -1.69% | Vanguard product page (curated) |
-| SPSCX | 0.84% | $84 | +0.21% | +1.05% | Sterling Capital fund page / expense ratio page (curated) |
+| FCNTX | 0.74% | $74 | +2.59% | +3.33% | SEC EDGAR 485BPOS filed 2026-02-24 (inline XBRL) |
+| FMAGX | 0.64% | $64 | -2.98% | -2.34% | SEC EDGAR 485BPOS filed 2026-05-26 (inline XBRL) |
+| FBGRX | 0.72% | $72 | +3.93% | +4.65% | SEC EDGAR 485BPOS filed 2026-09-24 (inline XBRL) |
+| VWNDX | 0.29% | $29 | -1.98% | -1.69% | SEC EDGAR 485BPOS filed 2026-02-27 (inline XBRL) |
+| SPSCX | 0.84% | $84 | +0.21% | +1.05% | SEC EDGAR 485BPOS filed 2026-01-28 (inline XBRL) |
 
 Returns are already net of expenses, so the alphas above are **net** alphas; the expense ratio is not subtracted again. *Approximate gross alpha* = net alpha + current expense ratio (an approximation: it ignores trading costs and any expense-ratio changes during the window, e.g. FMAGX's management fee includes a performance adjustment).
 
@@ -89,22 +89,62 @@ Every passive and smart-beta fund shows its intended exposure.
 
 ## 5-6. Decreasing returns to scale and the scale-skill mismatch
 
-**Not estimated - data unavailable: N-PORT AUM data not retrieved (set SEC_USER_AGENT and refresh).** Historical AUM and investor flows come from SEC Form N-PORT, which requires the `SEC_USER_AGENT` environment variable (see README section 5). Without a monthly AUM history no scale sensitivity, equilibrium AUM or flow-performance relationship can be estimated, and the project does not substitute guesses. The capacity classification for every active fund is therefore **Insufficient evidence**. A current-AUM snapshot alone cannot indicate over- or under-sizing: a large fund is not oversized merely because it is large.
+Data: monthly series-level net assets reconstructed from SEC Form N-PORT quarter-end values and reported monthly flows (2019-10 to 2026-09, 84 months per fund). This window is longer than the 60-month performance window because N-PORT starts in 2019.
+
+**How fund size changed.** Growth splits into investment returns and net new money (sales minus redemptions; reinvested distributions excluded):
+
+| Fund | AUM start | AUM end | Total growth | Net new money | New money / start AUM |
+|---|---|---|---|---|---|
+| FCNTX | $114.77bn (2019-09) | $182.57bn (2026-09) | +59% | -$95.97bn | -84% |
+| FMAGX | $16.64bn (2019-09) | $36.49bn (2026-09) | +119% | -$6.27bn | -38% |
+| FBGRX | $27.25bn (2019-10) | $97.89bn (2026-10) | +259% | +$0.6M | +0% |
+| VWNDX | $19.21bn (2019-10) | $25.38bn (2026-10) | +32% | -$12.33bn | -64% |
+| SPSCX | $0.25bn (2019-09) | $0.08bn (2026-09) | -68% | -$245.9M | -100% |
+
+4 of 5 active funds had net outflows (FCNTX, FMAGX, VWNDX, SPSCX); where AUM still grew, it grew through investment returns. Series-level AUM excludes the same strategy run in other vehicles (e.g. collective investment trusts), so part of these outflows may be money moving to a sibling vehicle rather than leaving the strategy.
+
+**Per-fund decreasing-returns-to-scale test.** Regression: excess return = a + factor betas - b x lagged AUM ($bn) + e. Decreasing returns to scale means b > 0. An equilibrium AUM (a/b) is reported only if b > 0 is significant at 0.05 under both classical and HAC standard errors and a > 0.
+
+| Fund | b (alpha change per $1bn, /yr) | HAC 95% CI | Classical p | HAC p | Classification | Reason |
+|---|---|---|---|---|---|---|
+| FCNTX | +0.0002 | -0.0012 to +0.0016 | 0.73 | 0.74 | Insufficient evidence | no statistically significant decreasing returns to scale (b = +0.0002/yr per $1bn, classical p = 0.73, HAC p = 0.74) |
+| FMAGX | +0.0034 | -0.0025 to +0.0093 | 0.19 | 0.26 | Insufficient evidence | no statistically significant decreasing returns to scale (b = +0.0034/yr per $1bn, classical p = 0.19, HAC p = 0.26) |
+| FBGRX | +0.0002 | -0.0019 to +0.0023 | 0.85 | 0.84 | Insufficient evidence | no statistically significant decreasing returns to scale (b = +0.0002/yr per $1bn, classical p = 0.85, HAC p = 0.84) |
+| VWNDX | +0.0118 | +0.0017 to +0.0220 | 0.10 | 0.02 | Insufficient evidence | decreasing returns to scale significant under HAC standard errors only (fragile; both are required) (b = +0.0118/yr per $1bn, classical p = 0.10, HAC p = 0.02) |
+| SPSCX | -0.5328 | -1.5452 to +0.4796 | 0.43 | 0.30 | Insufficient evidence | estimated scale effect has the wrong sign for decreasing returns to scale (b = -0.5328/yr per $1bn, classical p = 0.43, HAC p = 0.30) |
+
+No active fund shows statistically robust decreasing returns to scale, so no equilibrium AUM is reported and no fund can be called over- or under-sized. VWNDX is significant under one standard-error type only, so the evidence is fragile and is not used for classification. With one fund's own history, AUM moves slowly, so the scale coefficient is imprecise and subject to Stambaugh small-sample bias.
+
+**Pooled tests (5 funds, fund fixed effects, Driscoll-Kraay standard errors; exploratory).**
+
+- *Monthly abnormal return on log lagged AUM:* coefficient -2.55% per year for a 2.7x larger fund (p = 0.55). Not significant: no pooled evidence that a fund does worse when it is larger.
+- *Next-12-month abnormal return on current log AUM:* coefficient -7.7% over the next 12 months for a 2.7x larger fund (p = 0.013, 363 fund-months). Statistically significant and negative, which is what decreasing returns to scale predict. **Treat with caution:** within a fund, AUM is high after lucky returns, and with fund fixed effects in a short panel the coefficient is biased toward exactly this negative result even without true diminishing returns (Pástor, Stambaugh and Taylor 2015). The 12-month windows also overlap, and the monthly test above does not confirm it.
+- In the same regression, recent new-money flow has coefficient +0.041 (p = 0.008). Flows into a fund are followed by higher abnormal returns. This is correlational: it could reflect investors identifying skill, or price pressure from the fund investing the new money.
+
+**Scale-skill mismatch / what investors chase (Song 2020).** Next-month flow regressed on the past 12 months' abnormal return (skill) and factor-related return (beta), with fund fixed effects:
+
+- abnormal return: +0.135 (p = 0.37); factor-related return: +0.021 (p = 0.45); R² = 0.06, 420 fund-months.
+- Neither coefficient is significant. With five funds the test has little power, so it cannot tell whether these funds' investors reward skill or factor returns. Song (2020) finds, across thousands of funds, that investors also chase factor-related returns, which lets funds grow beyond the size their skill supports. This sample can neither confirm nor reject that.
+
+All capacity results are exploratory and non-causal: AUM is endogenous to performance, manager changes and market regimes are not modelled, and five funds is a very small cross-section.
 
 Current AUM snapshot (for context only, not evidence of mis-sizing):
 
 | Fund | AUM | As of | Source / definition |
 |---|---|---|---|
-| FCNTX | $169.70bn | 2026-12-28 | Yahoo Finance snapshot (fallback); Yahoo 'totalAssets' (definition not disclosed; may be fund-level) |
-| FMAGX | $31.32bn | 2026-12-28 | Yahoo Finance snapshot (fallback); Yahoo 'totalAssets' (definition not disclosed; may be fund-level) |
-| FBGRX | $96.68bn | 2026-12-28 | Yahoo Finance snapshot (fallback); Yahoo 'totalAssets' (definition not disclosed; may be fund-level) |
-| VWNDX | $25.03bn | 2026-12-28 | Yahoo Finance snapshot (fallback); Yahoo 'totalAssets' (definition not disclosed; may be fund-level) |
-| SPSCX | $0.08bn | 2026-12-28 | Yahoo Finance snapshot (fallback); Yahoo 'totalAssets' (definition not disclosed; may be fund-level) |
+| FCNTX | $182.57bn | 2026-09 | SEC Form N-PORT 0000035402-26-007494; series net assets (all share classes) |
+| FMAGX | $36.49bn | 2026-09 | SEC Form N-PORT 0000035402-26-007593; series net assets (all share classes) |
+| FBGRX | $97.89bn | 2026-10 | SEC Form N-PORT 0000035402-26-008289; series net assets (all share classes) |
+| VWNDX | $25.38bn | 2026-10 | SEC Form N-PORT 0000107606-26-000113; series net assets (all share classes) |
+| SPSCX | $0.08bn | 2026-09 | SEC Form N-PORT 0000910472-26-018379; series net assets (all share classes) |
 
 ## Data quality
 
-Validation checks: PASS 147, INFO 1, WARN 1 (full list in `outputs/tables/validation_report.csv`).
-- **WARN** official return reconciliation (all): N-PORT returns not available (SEC_USER_AGENT not set or EDGAR unreachable)
+Validation checks: PASS 172, WARN 4, INFO 1 (full list in `outputs/tables/validation_report.csv`).
+- **WARN** AUM reconstruction vs reported quarter-end (FMAGX): 28 quarters; median |error| 0.08%, max 7.14%
+- **WARN** AUM reconstruction vs reported quarter-end (SPSCX): 28 quarters; median |error| 0.04%, max 5.73%
+- **WARN** AUM definition consistency (VTI): Yahoo totalAssets / N-PORT net assets (2026-09) = 0.76 - definitions differ (share class vs series?)
+- **WARN** official return reconciliation (FMAGX): 59 overlapping months; mean |diff| 0.004 pp, max 0.108 pp; 1 months beyond 0.10 pp
 
 ## Main caveats
 

@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 import numpy as np
 import pandas as pd
 
-from .config import load_settings, path
+from .config import load_funds, load_settings, path
 
 
 @dataclass
@@ -112,7 +112,9 @@ def check_factor_alignment(rep: ValidationReport, factors: pd.DataFrame, start: 
 def check_official_returns(rep: ValidationReport, returns: pd.DataFrame, nport_monthly: pd.DataFrame | None,
                            start: pd.Period, end: pd.Period) -> pd.DataFrame:
     """Compare our Yahoo-derived monthly returns to fund-reported N-PORT class returns."""
-    tol = load_settings()["analysis"]["official_return_tolerance"]
+    cfg = load_settings()["analysis"]
+    tol = cfg["official_return_tolerance"]
+    vehicle = {f["ticker"]: f.get("vehicle", "mutual_fund") for f in load_funds()}
     rows = []
     if nport_monthly is None or nport_monthly.empty:
         rep.add("official return reconciliation", "all", "WARN",
@@ -127,15 +129,26 @@ def check_official_returns(rep: ValidationReport, returns: pd.DataFrame, nport_m
         both_w = both.loc[start:end]
         if both_w.empty:
             both_w = both
-        diff = (both_w["yahoo"] - both_w["nport"]).abs()
+        signed = both_w["yahoo"] - both_w["nport"]
+        diff = signed.abs()
         n_out = int((diff > tol).sum())
-        status = "PASS" if n_out == 0 else ("WARN" if n_out <= max(2, 0.1 * len(diff)) else "FAIL")
-        rep.add("official return reconciliation", t, status,
-                f"{len(diff)} overlapping months; mean |diff| {diff.mean()*100:.3f} pp, "
-                f"max {diff.max()*100:.3f} pp; {n_out} months beyond {tol*100:.2f} pp")
-        rows.append({"ticker": t, "months_compared": len(diff), "mean_abs_diff": diff.mean(),
-                     "max_abs_diff": diff.max(), "months_beyond_tolerance": n_out,
-                     "worst_month": str(diff.idxmax()),
+        cum_gap = ((1 + both_w["yahoo"]).cumprod() / (1 + both_w["nport"]).cumprod() - 1).abs().max()
+        detail = (f"{len(diff)} overlapping months; mean |diff| {diff.mean()*100:.3f} pp, "
+                  f"max {diff.max()*100:.3f} pp; {n_out} months beyond {tol*100:.2f} pp")
+        if vehicle.get(t) == "etf":
+            # Market-price vs NAV returns: single months may differ; bias and drift must not.
+            ok = abs(signed.mean()) < cfg["etf_mean_diff_tolerance"] and cum_gap < cfg["etf_cumulative_gap_tolerance"]
+            status = "PASS" if ok else "FAIL"
+            detail = (f"ETF market-price returns vs N-PORT NAV returns. {detail}; mean signed diff "
+                      f"{signed.mean()*100:+.4f} pp, max cumulative gap {cum_gap:.2%}, month-to-month "
+                      f"autocorrelation {signed.autocorr():+.2f} (negative = premium/discount reverting)")
+        else:
+            status = "PASS" if n_out == 0 else ("WARN" if n_out <= max(2, 0.1 * len(diff)) else "FAIL")
+        rep.add("official return reconciliation", t, status, detail)
+        rows.append({"ticker": t, "vehicle": vehicle.get(t), "months_compared": len(diff),
+                     "mean_abs_diff": diff.mean(), "mean_signed_diff": signed.mean(),
+                     "max_abs_diff": diff.max(), "max_cumulative_gap": cum_gap,
+                     "months_beyond_tolerance": n_out, "worst_month": str(diff.idxmax()),
                      "correlation": both_w["yahoo"].corr(both_w["nport"])})
     return pd.DataFrame(rows)
 

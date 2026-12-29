@@ -6,7 +6,11 @@ analysis:
   significance_level: 0.05
   hac_maxlags: null            # null -> Newey-West rule floor(4*(T/100)^(2/9)) (=3 for T=60)
   benchmark_ticker: VOO        # benchmark-relative performance is measured against this fund
-  official_return_tolerance: 0.001   # 0.10 percentage points per month (Yahoo vs N-PORT)
+  official_return_tolerance: 0.001   # 0.10 percentage points per month (Yahoo vs N-PORT), mutual funds
+  # ETFs: Yahoo returns use the market price, N-PORT uses NAV, so single months differ by the change in
+  # the premium/discount. Test instead for no systematic bias and a bounded cumulative gap.
+  etf_mean_diff_tolerance: 0.0002     # |average monthly difference| below 0.02 pp
+  etf_cumulative_gap_tolerance: 0.01  # cumulative price-vs-NAV gap stays within 1%
   attribution_tolerance: 1.0e-10
   fee_example_years: 10
   fee_example_return: 0.05     # prospectus-style hypothetical 5% annual return

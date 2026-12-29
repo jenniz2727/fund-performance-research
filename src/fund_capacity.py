@@ -179,9 +179,16 @@ def scale_regression(df: pd.DataFrame, min_obs: int = 36, level: float | None = 
         "equilibrium_aum_usd": np.nan, "equilibrium_ci_low_usd": np.nan, "equilibrium_ci_high_usd": np.nan,
     }
     if not (b > 0 and p_b < level and p_b_hac < level):
-        out.update(classification=CLASS_INSUFFICIENT,
-                   reason=("no statistically significant decreasing returns to scale "
-                           f"(b = {12*b:+.4f}/yr per $1bn, HAC p = {p_b_hac:.2f})"))
+        stats = f"b = {12*b:+.4f}/yr per $1bn, classical p = {p_b:.2f}, HAC p = {p_b_hac:.2f}"
+        if b <= 0:
+            why = "estimated scale effect has the wrong sign for decreasing returns to scale"
+        elif p_b < level or p_b_hac < level:
+            which = "HAC" if p_b_hac < level else "classical"
+            why = (f"decreasing returns to scale significant under {which} standard errors only "
+                   "(fragile; both are required)")
+        else:
+            why = "no statistically significant decreasing returns to scale"
+        out.update(classification=CLASS_INSUFFICIENT, reason=f"{why} ({stats})")
         return out
     if a <= 0:
         out.update(classification=CLASS_INSUFFICIENT,

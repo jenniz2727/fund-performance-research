@@ -24,6 +24,12 @@ def _usd(x: float) -> str:
     return f"-${abs(x):,.0f}" if x < 0 else f"${x:,.0f}"
 
 
+def _usd_scaled(x: float) -> str:
+    """Signed dollar amount in $bn, or $M below $1bn (so a small net flow is not shown as $0.00bn)."""
+    sign = "-" if x < 0 else "+"
+    return f"{sign}${abs(x) / 1e9:,.2f}bn" if abs(x) >= 1e9 else f"{sign}${abs(x) / 1e6:,.1f}M"
+
+
 def _md_table(df: pd.DataFrame) -> str:
     cols = list(df.columns)
     lines = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
@@ -232,14 +238,8 @@ def build_report() -> str:
     w("## 5-6. Decreasing returns to scale and the scale-skill mismatch")
     w("")
     cap_file = t / "capacity_classification.csv"
-    if cap_file.exists():
-        cap = pd.read_csv(cap_file)
-        w(_md_table(cap[["ticker", "classification", "reason", "nobs"]]))
-        w("")
-        extra_file = t / "capacity_pooled_and_flows.json"
-        if extra_file.exists():
-            w("Pooled and flow regressions: see `outputs/tables/capacity_pooled_and_flows.json` (exploratory).")
-        w("")
+    if str(meta.get("capacity_status", "")).startswith("ok") and cap_file.exists():
+        _capacity_section(w, t, level)
     else:
         w(f"**Not estimated - {meta['capacity_status']}.** Historical AUM and investor flows come from SEC Form "
           "N-PORT, which requires the `SEC_USER_AGENT` environment variable (see README section 5). Without a "
@@ -278,6 +278,117 @@ def build_report() -> str:
       "a benchmark change inside the window could affect their factor loadings.")
     w("- Expense ratios are current values; several changed during the window.")
     return "\n".join(out) + "\n"
+
+
+def _capacity_section(w, t, level: float) -> None:
+    """Questions 5-6 from the N-PORT AUM panel. All text is conditional on the estimated statistics."""
+    cap = pd.read_csv(t / "capacity_classification.csv").set_index("ticker")
+    growth = pd.read_csv(t / "aum_growth.csv").set_index("ticker")
+    extra = json.loads((t / "capacity_pooled_and_flows.json").read_text(encoding="utf-8"))
+    period = cap["period"].iloc[0]
+    w(f"Data: monthly series-level net assets reconstructed from SEC Form N-PORT quarter-end values and "
+      f"reported monthly flows ({period}, {int(cap['nobs'].max())} months per fund). This window is longer than "
+      "the 60-month performance window because N-PORT starts in 2019.")
+    w("")
+    w("**How fund size changed.** Growth splits into investment returns and net new money (sales minus "
+      "redemptions; reinvested distributions excluded):")
+    w("")
+    w(_md_table(pd.DataFrame({
+        "Fund": growth.index,
+        "AUM start": [f"${v / 1e9:,.2f}bn ({m})" for v, m in zip(growth["aum_start_usd"], growth["first_month"])],
+        "AUM end": [f"${v / 1e9:,.2f}bn ({m})" for v, m in zip(growth["aum_end_usd"], growth["last_month"])],
+        "Total growth": [_pct(v, 0, True) for v in growth["aum_growth_total"]],
+        "Net new money": [_usd_scaled(v) for v in growth["cumulative_new_money_usd"]],
+        "New money / start AUM": [_pct(v, 0, True) for v in growth["cumulative_new_money_pct_of_start"]],
+    })))
+    w("")
+    out_funds = growth.index[growth["cumulative_new_money_usd"] < 0].tolist()
+    if out_funds:
+        w(f"{len(out_funds)} of {len(growth)} active funds had net outflows "
+          f"({', '.join(out_funds)}); where AUM still grew, it grew through investment returns. "
+          "Series-level AUM excludes the same strategy run in other vehicles (e.g. collective investment trusts), "
+          "so part of these outflows may be money moving to a sibling vehicle rather than leaving the strategy.")
+        w("")
+
+    w("**Per-fund decreasing-returns-to-scale test.** Regression: excess return = a + factor betas "
+      "- b x lagged AUM ($bn) + e. Decreasing returns to scale means b > 0. An equilibrium AUM (a/b) is reported "
+      f"only if b > 0 is significant at {level:g} under both classical and HAC standard errors and a > 0.")
+    w("")
+    w(_md_table(pd.DataFrame({
+        "Fund": cap.index,
+        "b (alpha change per $1bn, /yr)": [f"{v:+.4f}" for v in cap["scale_sensitivity_annual_per_bn"]],
+        "HAC 95% CI": [f"{lo:+.4f} to {hi:+.4f}" for lo, hi in zip(cap["scale_ci_low_annual_hac"], cap["scale_ci_high_annual_hac"])],
+        "Classical p": [f"{v:.2f}" for v in cap["scale_p"]],
+        "HAC p": [f"{v:.2f}" for v in cap["scale_p_hac"]],
+        "Classification": cap["classification"],
+        "Reason": cap["reason"],
+    })))
+    w("")
+    robust = cap.index[(cap["scale_sensitivity_annual_per_bn"] > 0) & (cap["scale_p"] < level)
+                       & (cap["scale_p_hac"] < level)].tolist()
+    fragile = cap.index[(cap["scale_sensitivity_annual_per_bn"] > 0)
+                        & ((cap["scale_p"] < level) ^ (cap["scale_p_hac"] < level))].tolist()
+    if not robust:
+        w(f"No active fund shows statistically robust decreasing returns to scale, so no equilibrium AUM is "
+          "reported and no fund can be called over- or under-sized. "
+          + (f"{', '.join(fragile)} is significant under one standard-error type only, so the evidence is fragile "
+             "and is not used for classification. " if fragile else "")
+          + "With one fund's own history, AUM moves slowly, so the scale coefficient is imprecise and subject to "
+          "Stambaugh small-sample bias.")
+    else:
+        w(f"Robust decreasing returns to scale: {', '.join(robust)} (see the equilibrium AUM columns in "
+          "`capacity_classification.csv`).")
+    w("")
+
+    pooled = extra.get("pooled_scale_regression", {})
+    flows = extra.get("flow_regressions", {})
+    w("**Pooled tests (5 funds, fund fixed effects, Driscoll-Kraay standard errors; exploratory).**")
+    w("")
+    if pooled.get("status") == "ok":
+        sig = pooled["p"] < level
+        w(f"- *Monthly abnormal return on log lagged AUM:* coefficient {_pct(pooled['log_tna_coef_annual'], sign=True)} "
+          f"per year for a 2.7x larger fund (p = {pooled['p']:.2f}). "
+          + ("Significant." if sig else "Not significant: no pooled evidence that a fund does worse when it is larger."))
+    fut = flows.get("future_alpha_on_size", {})
+    if fut:
+        c = fut["coefficients"]["log_tna"]
+        sig = c["p"] < level
+        w(f"- *Next-12-month abnormal return on current log AUM:* coefficient {_pct(c['coef'], 1, True)} over the "
+          f"next 12 months for a 2.7x larger fund (p = {c['p']:.3f}, "
+          f"{fut['nobs']} fund-months). "
+          + ("Statistically significant and negative, which is what decreasing returns to scale predict. **Treat "
+             "with caution:** within a fund, AUM is high after lucky returns, and with fund fixed effects in a "
+             "short panel the coefficient is biased toward exactly this negative result even without true "
+             "diminishing returns (Pástor, Stambaugh and Taylor 2015). The 12-month windows also overlap"
+             + (", and the monthly test above does not confirm it." if pooled.get("p", 0) >= level else ".")
+             if sig and c["coef"] < 0 else "Not robust evidence of decreasing returns to scale."))
+        if "new_money_flow" in fut["coefficients"]:
+            nf = fut["coefficients"]["new_money_flow"]
+            w(f"- In the same regression, recent new-money flow has coefficient {nf['coef']:+.3f} (p = {nf['p']:.3f}). "
+              "Flows into a fund are followed by "
+              + ("higher" if nf["coef"] > 0 else "lower") + " abnormal returns. This is correlational: it could "
+              "reflect investors identifying skill, or price pressure from the fund investing the new money.")
+    w("")
+    fp = flows.get("flow_on_past_returns", {})
+    if fp:
+        ab, fr = fp["coefficients"]["abnormal_12m"], fp["coefficients"]["factor_related_12m"]
+        w("**Scale-skill mismatch / what investors chase (Song 2020).** Next-month flow regressed on the past "
+          "12 months' abnormal return (skill) and factor-related return (beta), with fund fixed effects:")
+        w("")
+        w(f"- abnormal return: {ab['coef']:+.3f} (p = {ab['p']:.2f}); factor-related return: {fr['coef']:+.3f} "
+          f"(p = {fr['p']:.2f}); R² = {fp['r_squared']:.2f}, {fp['nobs']} fund-months.")
+        if ab["p"] >= level and fr["p"] >= level:
+            w("- Neither coefficient is significant. With five funds the test has little power, so it cannot tell "
+              "whether these funds' investors reward skill or factor returns. Song (2020) finds, across thousands "
+              "of funds, that investors also chase factor-related returns, which lets funds grow beyond the size "
+              "their skill supports. This sample can neither confirm nor reject that.")
+        else:
+            w("- At least one coefficient is significant; see `capacity_pooled_and_flows.json`. Only five funds, "
+              "so treat as illustrative.")
+        w("")
+    w("All capacity results are exploratory and non-causal: AUM is endogenous to performance, manager changes "
+      "and market regimes are not modelled, and five funds is a very small cross-section.")
+    w("")
 
 
 def write_report() -> str:

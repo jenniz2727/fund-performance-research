@@ -1,13 +1,13 @@
-ticker,category,expense_ratio,management_fee,turnover,expense_source,expense_source_url,expense_as_of
-FCNTX,active,0.0074,,,Fidelity fund research page / fact sheet (curated),https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316071109,2026-02-28
-FMAGX,active,0.0064,0.0064,,Fidelity fund documents (curated),https://fundresearch.fidelity.com/mutual-funds/analysis/316184100,2026
-FBGRX,active,0.0072,,,Fidelity fund research page (curated),https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316389303,2026-09-29
-VWNDX,active,0.0029,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vwndx/vanguard-windsor-fund-investor-shares,2026-02-27
-SPSCX,active,0.0084,,0.9,Sterling Capital fund page / expense ratio page (curated),https://sterlingcapital.com/investments/mutual-funds/expense-ratios/,2026
-FXAIX,passive,0.00015,,,Fidelity summary prospectus 04/29/2026 (curated),https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/315911750,2026-04-29
-VOO,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/voo/vanguard-sp-500-etf,2026-04-28
-VTI,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vti/vanguard-morningstar-total-stock-market-etf,2026-04-28
-VUG,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vug/vanguard-growth-etf,2026-04-28
-VTV,passive,0.0003,,,Vanguard product page (curated),https://advisors.vanguard.com/investments/products/vtv/vanguard-value-etf,2026-04-28
-SPMO,smart_beta,0.0013,0.0013,,Invesco product page (curated),https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html,2026
-USMV,smart_beta,0.0015,0.0015,,iShares fact sheet 09/30/2026 (curated),https://www.ishares.com/us/products/239695/ishares-msci-usa-min-vol-factor-etf,2026-09-30
+ticker,category,expense_ratio,expense_ratio_gross,management_fee,turnover,expense_source,expense_source_url,expense_as_of
+FCNTX,active,0.0074,0.0074,0.0073,0.29,SEC EDGAR 485BPOS filed 2026-02-24 (inline XBRL),https://www.sec.gov/Archives/edgar/data/24238/000002423826000028/filing10952.htm,2026-02-24
+FMAGX,active,0.0064,0.0064,0.0064,0.54,SEC EDGAR 485BPOS filed 2026-05-26 (inline XBRL),https://www.sec.gov/Archives/edgar/data/61397/000006139726000080/filing11825.htm,2026-05-26
+FBGRX,active,0.0072,0.0072,0.0072,0.37,SEC EDGAR 485BPOS filed 2026-09-24 (inline XBRL),https://www.sec.gov/Archives/edgar/data/754510/000075451026000231/filing13090.htm,2026-09-24
+VWNDX,active,0.0029,0.0029,0.0028000000000000004,0.45,SEC EDGAR 485BPOS filed 2026-02-27 (inline XBRL),https://www.sec.gov/Archives/edgar/data/107606/000119312526077480/f44083d1.htm,2026-02-27
+SPSCX,active,0.0084,0.0084,0.006,0.8959,SEC EDGAR 485BPOS filed 2026-01-28 (inline XBRL),https://www.sec.gov/Archives/edgar/data/889284/000139834426001527/fp0096793-5_485bposixbrl.htm,2026-01-28
+FXAIX,passive,0.00015,0.00015,0.00015,0.03,SEC EDGAR 485BPOS filed 2026-04-24 (inline XBRL),https://www.sec.gov/Archives/edgar/data/819118/000081911826000072/filing11589.htm,2026-04-24
+VOO,passive,0.0003,0.0003,0.0002,0.02,SEC EDGAR 485BPOS filed 2026-04-28 (inline XBRL),https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm,2026-04-28
+VTI,passive,0.0003,0.0003,0.0003,0.03,SEC EDGAR 485BPOS filed 2026-04-28 (inline XBRL),https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm,2026-04-28
+VUG,passive,0.0003,0.0003,0.0002,0.12,SEC EDGAR 485BPOS filed 2026-04-28 (inline XBRL),https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm,2026-04-28
+VTV,passive,0.0003,0.0003,0.0002,0.08,SEC EDGAR 485BPOS filed 2026-04-28 (inline XBRL),https://www.sec.gov/Archives/edgar/data/36405/000003640526000181/f45032d1.htm,2026-04-28
+SPMO,smart_beta,0.0013000000000000002,0.0013000000000000002,0.0013000000000000002,0.6900000000000001,SEC EDGAR 485BPOS filed 2026-12-18 (inline XBRL),https://www.sec.gov/Archives/edgar/data/1378872/000110465926138867/tm2629169d1_485bpos.htm,2026-12-18
+USMV,smart_beta,0.0015,0.0015,0.0015,0.22,SEC EDGAR 485BPOS filed 2026-11-23 (inline XBRL),https://www.sec.gov/Archives/edgar/data/1100663/000119312526472414/d117615d485bpos.htm,2026-11-23

@@ -119,3 +119,58 @@ def test_validation_detects_gap_in_window(synthetic_factors):
     dv.check_monthly_returns(rep, rets, rets, synthetic_factors.index[-60], synthetic_factors.index[-1])
     f = rep.frame()
     assert f.loc[f["check"] == "missing observations", "status"].item() == "FAIL"
+
+
+def test_prospectus_search_is_capped(tmp_path):
+    """Unparseable (pre-XBRL) filings must not trigger a download of the whole filing history."""
+    import json
+    from pathlib import Path
+
+    class FakeClient:
+        raw = Path(tmp_path)
+
+        def __init__(self):
+            self.index_requests = 0
+
+        def series_filings(self, series_id, form):
+            return [{"accession": f"0000000000-20-{i:06d}", "filing_date": f"2020-01-{1 + i % 28:02d}",
+                     "form": form} for i in range(100)]
+
+        def get(self, key, url, dest, max_age, meta=None):
+            if url.endswith("index.json"):
+                self.index_requests += 1
+                return json.dumps({"directory": {"item": [{"name": "doc.htm", "size": "10"}]}}).encode()
+            return b"<html>no inline XBRL here</html>"
+
+    client = FakeClient()
+    out = dc.fetch_prospectus_fee_history(client, "TEST", "S000000001", "C000000001", 1, max_attempts=12)
+    assert out.empty
+    assert client.index_requests == 12
+
+
+def test_negative_redemptions_are_normalized():
+    """Some filers report redemptions as negative numbers; sales - redemptions must still be net flow."""
+    rec = dc.parse_nport_fund_info(NPORT_SNIPPET)
+    for f in rec["flows"]:
+        f["redemption"] = -abs(f["redemption"])
+    _, monthly = dc.nport_records_to_frames([rec], "C000000002")
+    assert (monthly["redemption"] >= 0).all()
+    assert monthly["flow_sign_normalized"].all()
+
+
+def test_etf_price_vs_nav_check(monkeypatch):
+    """ETF: noisy but unbiased month gaps pass; a drifting gap fails. Mutual fund rule unchanged."""
+    idx = pd.period_range("2021-11", periods=60, freq="M")
+    nav = pd.Series(0.01, index=idx)
+    noise = pd.Series(np.tile([0.0015, -0.0015], 30), index=idx)  # premium opens and closes
+    drift = pd.Series(0.0005, index=idx)                           # 0.05 pp every month: real error
+    monkeypatch.setattr(dv, "load_funds", lambda: [{"ticker": "ETF1", "vehicle": "etf"},
+                                                   {"ticker": "ETF2", "vehicle": "etf"},
+                                                   {"ticker": "MF1", "vehicle": "mutual_fund"}])
+    returns = pd.DataFrame({"ETF1": nav + noise, "ETF2": nav + drift, "MF1": nav + noise})
+    nport = pd.concat([pd.DataFrame({"month": idx, "ticker": t, "nport_class_return": nav.values})
+                       for t in returns.columns])
+    rep = dv.ValidationReport()
+    dv.check_official_returns(rep, returns, nport, idx[0], idx[-1])
+    status = {r["scope"]: r["status"] for r in rep.rows}
+    assert status == {"ETF1": "PASS", "ETF2": "FAIL", "MF1": "FAIL"}

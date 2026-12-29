@@ -1,6 +1,7 @@
 # Fund universe. Add a fund by appending an entry with the same fields.
 #
 # category: active | passive | smart_beta
+# vehicle: mutual_fund | etf (ETF returns are market-price based, so they differ slightly from NAV)
 # comparison: ticker of the passive/benchmark fund used in the fee comparison (or null)
 # facts: hand-verified values from the fund sponsor's own website / documents (retrieved via web
 #        search on 2026-12-27). Every block carries source URLs and an as_of date. Unknown values
@@ -10,6 +11,7 @@
 funds:
   - ticker: FCNTX
     category: active
+    vehicle: mutual_fund
     style: Large Growth
     comparison: VOO
     facts:
@@ -28,6 +30,7 @@ funds:
       source: https://institutional.fidelity.com/app/funds-and-products/22/fidelity-contrafund-fcntx.html
   - ticker: FMAGX
     category: active
+    vehicle: mutual_fund
     style: Large Growth
     comparison: VOO
     facts:
@@ -47,6 +50,7 @@ funds:
       source: https://fundresearch.fidelity.com/mutual-funds/analysis/316184100
   - ticker: FBGRX
     category: active
+    vehicle: mutual_fund
     style: Large Growth
     comparison: VUG
     facts:
@@ -65,6 +69,7 @@ funds:
       source: https://fundresearch.fidelity.com/mutual-funds/performance-and-risk/316389303
   - ticker: VWNDX
     category: active
+    vehicle: mutual_fund
     style: Large Value
     comparison: VTV
     facts:
@@ -82,6 +87,7 @@ funds:
       source: https://advisors.vanguard.com/investments/products/vwndx/vanguard-windsor-fund-investor-shares
   - ticker: SPSCX
     category: active
+    vehicle: mutual_fund
     style: Small Value
     comparison: null        # no passive small-value fund in the approved universe
     facts:
@@ -100,6 +106,7 @@ funds:
       source: https://sterlingcapital.com/investments/mutual-funds/equity-funds/behavioral-small-cap-value-equity-fund/i/
   - ticker: FXAIX
     category: passive
+    vehicle: mutual_fund
     style: Large Blend
     comparison: VOO
     facts:
@@ -117,6 +124,7 @@ funds:
       source: https://institutional.fidelity.com/app/funds-and-products/2328/fidelity-500-index-fund-fxaix.html
   - ticker: VOO
     category: passive
+    vehicle: etf
     style: Large Blend
     comparison: null
     facts:
@@ -134,6 +142,7 @@ funds:
       source: https://advisors.vanguard.com/investments/products/voo/vanguard-sp-500-etf
   - ticker: VTI
     category: passive
+    vehicle: etf
     style: Total Market
     comparison: null
     facts:
@@ -151,6 +160,7 @@ funds:
       source: https://advisors.vanguard.com/investments/products/vti/vanguard-morningstar-total-stock-market-etf
   - ticker: VUG
     category: passive
+    vehicle: etf
     style: Large Growth
     comparison: null
     expected_exposure: {HML: negative}
@@ -169,6 +179,7 @@ funds:
       source: https://advisors.vanguard.com/investments/products/vug/vanguard-growth-etf
   - ticker: VTV
     category: passive
+    vehicle: etf
     style: Large Value
     comparison: null
     expected_exposure: {HML: positive}
@@ -187,6 +198,7 @@ funds:
       source: https://advisors.vanguard.com/investments/products/vtv/vanguard-value-etf
   - ticker: SPMO
     category: smart_beta
+    vehicle: etf
     style: Momentum
     comparison: VOO
     expected_exposure: {UMD: positive}
@@ -206,6 +218,7 @@ funds:
       source: https://www.invesco.com/us/en/financial-products/etfs/invesco-sp-500-momentum-etf.html
   - ticker: USMV
     category: smart_beta
+    vehicle: etf
     style: Minimum Volatility
     comparison: VTI
     expected_exposure: {MKT_RF: below_one}

@@ -1,17 +1,17 @@
 {
-  "analysis_run_at": "2026-12-28T07:31:20.443215+00:00",
+  "analysis_run_at": "2026-12-29T01:13:53.640788+00:00",
   "window_start": "2021-11",
   "window_end": "2026-10",
   "window_months": 60,
   "funds_excluded_from_window": [],
   "factors_last_month": "2026-10",
   "returns_last_month": "2026-11",
-  "last_refresh": "2026-12-28T07:31:19.293201+00:00",
-  "edgar_status": "unavailable: SEC_USER_AGENT is not set; EDGAR (AUM, flows, prospectus fees) skipped. Set it with: setx SEC_USER_AGENT \"YourProject your_email@domain\"",
-  "capacity_status": "data unavailable: N-PORT AUM data not retrieved (set SEC_USER_AGENT and refresh)",
+  "last_refresh": "2026-12-29T01:13:38.005912+00:00",
+  "edgar_status": "ok (12 funds with N-PORT data, 12 with prospectus fees)",
+  "capacity_status": "ok: 5 active funds analysed",
   "validation_counts": {
-    "PASS": 147,
-    "INFO": 1,
-    "WARN": 1
+    "PASS": 172,
+    "WARN": 4,
+    "INFO": 1
   }
 }

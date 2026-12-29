@@ -1,0 +1,62 @@
+{
+  "pooled_scale_regression": {
+    "status": "ok",
+    "nobs": 420,
+    "funds": 5,
+    "log_tna_coef_monthly": -0.00212083472764725,
+    "log_tna_coef_annual": -0.025450016731767,
+    "se_annual": 0.03869020853855949,
+    "p": 0.5466028245005731,
+    "interpretation": "annual change in abnormal return for a 1-unit increase in log AUM (~2.7x larger fund), within-fund"
+  },
+  "flow_regressions": {
+    "status": "ok",
+    "caveats": "Correlational evidence only; 5 funds; overlapping 12-month windows.",
+    "flow_on_past_returns": {
+      "nobs": 420,
+      "funds": 5,
+      "r_squared": 0.059609215013811556,
+      "coefficients": {
+        "abnormal_12m": {
+          "coef": 0.13528465952102586,
+          "se": 0.13466475601927153,
+          "t": 1.0046033091365467,
+          "p": 0.3719291963583169
+        },
+        "factor_related_12m": {
+          "coef": 0.02139303342060484,
+          "se": 0.025299850343054594,
+          "t": 0.8455794453534281,
+          "p": 0.4454029554279146
+        },
+        "log_tna": {
+          "coef": -0.14517656967755435,
+          "se": 0.1112851497003092,
+          "t": -1.3045457553727045,
+          "p": 0.2620426030150237
+        }
+      },
+      "period": "2019-09 to 2026-09"
+    },
+    "future_alpha_on_size": {
+      "nobs": 363,
+      "funds": 5,
+      "r_squared": 0.33833855220052655,
+      "coefficients": {
+        "log_tna": {
+          "coef": -0.07746045144633046,
+          "se": 0.01808314714506387,
+          "t": -4.283571373109947,
+          "p": 0.012811293766996724
+        },
+        "new_money_flow": {
+          "coef": 0.04103845723980475,
+          "se": 0.008344882893026656,
+          "t": 4.9177990591214,
+          "p": 0.007941909189731592
+        }
+      },
+      "period": "2019-10 to 2025-10"
+    }
+  }
+}
